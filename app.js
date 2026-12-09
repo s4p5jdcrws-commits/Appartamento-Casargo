@@ -23,31 +23,32 @@ function bookingLines(){
   const to = document.getElementById('bkTo').value;
   const guests = document.getElementById('bkGuests').value.trim();
   const notes = document.getElementById('bkNotes').value.trim();
-  const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('it-IT') : '';
+  const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString(LOCALES[LANG]) : '';
   return { name, phone, from, to, guests, notes, fmt };
 }
 
 function validateBooking(b){
   const out = document.getElementById('bkResult');
   if(!b.name || !b.phone || !b.from || !b.to || !b.guests){
-    out.textContent = 'Compila nome, telefono, date e numero di ospiti.';
+    out.textContent = MSG[LANG].fill;
     return false;
   }
   if(b.to <= b.from){
-    out.textContent = 'La data di partenza deve essere dopo quella di arrivo.';
+    out.textContent = MSG[LANG].dates;
     return false;
   }
   return true;
 }
 
 function bookingText(b){
-  return 'Richiesta di prenotazione — Villa Carino\n' +
-    'Nome: ' + b.name + '\n' +
-    'Telefono: ' + b.phone + '\n' +
-    'Arrivo: ' + b.fmt(b.from) + '\n' +
-    'Partenza: ' + b.fmt(b.to) + '\n' +
-    'Ospiti: ' + b.guests + '\n' +
-    'Note: ' + (b.notes || 'nessuna');
+  const m = MSG[LANG];
+  return m.subject + '\n' +
+    m.name + ': ' + b.name + '\n' +
+    m.phone + ': ' + b.phone + '\n' +
+    m.arrival + ': ' + b.fmt(b.from) + '\n' +
+    m.departure + ': ' + b.fmt(b.to) + '\n' +
+    m.guests + ': ' + b.guests + '\n' +
+    m.notes + ': ' + (b.notes || m.none);
 }
 
 function sendBookingWhatsApp(){
@@ -57,18 +58,18 @@ function sendBookingWhatsApp(){
   const w = window.open(url, '_blank');
   const box = document.getElementById('bkResult');
   if(w){
-    box.textContent = 'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.';
+    box.textContent = MSG[LANG].waOpened;
   } else {
-    box.innerHTML = 'Tocca qui per inviare la richiesta su WhatsApp: <a href="' + url + '" target="_blank" rel="noopener">Apri WhatsApp</a>';
+    box.innerHTML = MSG[LANG].waTap + ' <a href="' + url + '" target="_blank" rel="noopener">' + MSG[LANG].waOpen + '</a>';
   }
 }
 
 function sendBookingEmail(){
   const b = bookingLines();
   if(!validateBooking(b)) return;
-  const subject = 'Richiesta di prenotazione — Villa Carino';
+  const subject = MSG[LANG].subject;
   location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bookingText(b));
-  document.getElementById('bkResult').textContent = 'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.';
+  document.getElementById('bkResult').textContent = MSG[LANG].mailOpened;
 }
 
 
@@ -81,21 +82,21 @@ let season=(new Date().getMonth()>=10||new Date().getMonth()<=2)?'winter':'summe
 function setSeason(s){
   season=s;
   document.documentElement.dataset.season=s;
-  const d=SEASONS[s];
-  const btn=document.getElementById('seasonToggle'); if(btn) btn.textContent=d.btn;
-  const img=document.getElementById('heroImg'); if(img){img.src=d.img;img.alt=d.alt}
+  const d=SEASONS[s], tx=SEASON_TXT[LANG][s];
+  const btn=document.getElementById('seasonToggle'); if(btn){btn.textContent=tx.btn; btn.setAttribute('aria-label', MSG[LANG].seasonAria)}
+  const img=document.getElementById('heroImg'); if(img){img.src=d.img;img.alt=tx.alt}
   document.documentElement.style.setProperty('--hero-img',"url('"+d.img+"')");
-  const cap=document.getElementById('heroCap'); if(cap) cap.textContent=d.cap;
-  const t=document.getElementById('todoTitle'); if(t) t.textContent=d.todo;
+  const cap=document.getElementById('heroCap'); if(cap) cap.textContent=tx.cap;
+  const t=document.getElementById('todoTitle'); if(t) t.textContent=tx.todo;
   document.querySelectorAll('[data-season-list]').forEach(el=>{el.hidden=el.dataset.seasonList!==s});
   const gal=GALLERIES[s];
   document.querySelectorAll('.terr-gallery figure').forEach((fig,i)=>{
     const g=gal[i]; if(!g) return;
     const im=fig.querySelector('img'), cp=fig.querySelector('figcaption');
-    if(im){im.src=g[0]; im.alt=g[1]} if(cp) cp.textContent=g[2];
+    const gt=GALLERY_TXT[LANG][s][i]; if(im){im.src=g[0]; im.alt=gt[0]} if(cp) cp.textContent=gt[1];
   });
-  const band=document.getElementById('bandImg'); if(band){band.src=BANDS[s][0]; band.alt=BANDS[s][1]}
-  const ei=document.getElementById('expIntro'); if(ei) ei.textContent=EXP_INTRO[s];
+  const band=document.getElementById('bandImg'); if(band){band.src=BANDS[s][0]; band.alt=BAND_TXT[LANG][s]}
+  const ei=document.getElementById('expIntro'); if(ei) ei.textContent=EXP_INTRO_TXT[LANG][s];
 }
 const GALLERIES={
   winter:[
@@ -121,15 +122,256 @@ const EXP_INTRO={
 };
 function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
 document.addEventListener('DOMContentLoaded',()=>{
+  initLang();
   setSeason(season);
   const w=document.getElementById('weather');
   if(w&&window.fetch){
     fetch('https://api.open-meteo.com/v1/forecast?latitude=46.08&longitude=9.41&current=temperature_2m,weather_code&timezone=Europe%2FRome')
       .then(r=>r.json()).then(d=>{
         const c=d&&d.current; if(!c) return;
-        const desc={0:'sereno',1:'poco nuvoloso',2:'parzialmente nuvoloso',3:'nuvoloso',45:'nebbia',48:'nebbia',51:'pioviggine',53:'pioviggine',55:'pioviggine',61:'pioggia leggera',63:'pioggia',65:'pioggia forte',71:'neve leggera',73:'neve',75:'neve forte',80:'rovesci',81:'rovesci',82:'rovesci forti',95:'temporale'}[c.weather_code]||'';
-        w.textContent='Ora a Casargo: '+Math.round(c.temperature_2m)+'°'+(desc?' · '+desc:'');
-        w.hidden=false;
+        lastWeather=c; renderWeather();
       }).catch(()=>{});
   }
 });
+
+// ===== Lingue IT / EN / ES =====
+let LANG='it';
+const LOCALES={it:'it-IT',en:'en-GB',es:'es-ES'};
+const MSG={
+ it:{fill:'Compila nome, telefono, date e numero di ospiti.',dates:'La data di partenza deve essere dopo quella di arrivo.',subject:'Richiesta di prenotazione — Villa Carino',name:'Nome',phone:'Telefono',arrival:'Arrivo',departure:'Partenza',guests:'Ospiti',notes:'Note',none:'nessuna',waOpened:'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.',waTap:'Tocca qui per inviare la richiesta su WhatsApp:',waOpen:'Apri WhatsApp',mailOpened:'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.',seasonAria:'Cambia stagione',weatherNow:'Ora a Casargo: '},
+ en:{fill:'Please fill in your name, phone, dates and number of guests.',dates:'The departure date must be after the arrival date.',subject:'Booking request — Villa Carino',name:'Name',phone:'Phone',arrival:'Arrival',departure:'Departure',guests:'Guests',notes:'Notes',none:'none',waOpened:'WhatsApp has opened with your request ready: press Send to complete it.',waTap:'Tap here to send your request on WhatsApp:',waOpen:'Open WhatsApp',mailOpened:'Your mail app has opened with the request ready: press Send to complete it.',seasonAria:'Change season',weatherNow:'Now in Casargo: '},
+ es:{fill:'Completa nombre, teléfono, fechas y número de huéspedes.',dates:'La fecha de salida debe ser posterior a la de llegada.',subject:'Solicitud de reserva — Villa Carino',name:'Nombre',phone:'Teléfono',arrival:'Llegada',departure:'Salida',guests:'Huéspedes',notes:'Notas',none:'ninguna',waOpened:'Se ha abierto el chat de WhatsApp con la solicitud ya escrita: pulsa Enviar para completarla.',waTap:'Toca aquí para enviar la solicitud por WhatsApp:',waOpen:'Abrir WhatsApp',mailOpened:'Se ha abierto tu aplicación de correo con la solicitud lista: pulsa Enviar para completarla.',seasonAria:'Cambiar de estación',weatherNow:'Ahora en Casargo: '}
+};
+const WAQ_TXT={
+ it:{info:'Ciao, vorrei informazioni su Villa Carino',prices:'Ciao, vorrei sapere disponibilità e prezzi per Villa Carino',included:'Ciao, cosa è incluso nel soggiorno?',arrive:'Ciao, come si arriva a Villa Carino?'},
+ en:{info:'Hello, I would like some information about Villa Carino',prices:'Hello, I would like to know availability and prices for Villa Carino',included:'Hello, what is included in the stay?',arrive:'Hello, how do I get to Villa Carino?'},
+ es:{info:'Hola, quisiera información sobre Villa Carino',prices:'Hola, quisiera saber disponibilidad y precios de Villa Carino',included:'Hola, ¿qué incluye la estancia?',arrive:'Hola, ¿cómo se llega a Villa Carino?'}
+};
+const WAQ={}; ['info','prices','included','arrive'].forEach(k=>Object.defineProperty(WAQ,k,{get:()=>WAQ_TXT[LANG][k]}));
+const SEASON_TXT={
+ it:{winter:{btn:'❄️ Inverno',alt:'Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo',cap:'Dal Monte Legnone: la neve e il Lago di Como',todo:'Da fare in inverno'},summer:{btn:'☀️ Estate',alt:'Dall\'Alpe Giumello, sopra Casargo: il Lago di Como ai tuoi piedi',cap:'Dall\'Alpe Giumello: il Lago di Como ai tuoi piedi',todo:'Da fare in estate'}},
+ en:{winter:{btn:'❄️ Winter',alt:'Snowy ridge of Monte Legnone with Lake Como in the background',cap:'From Monte Legnone: the snow and Lake Como',todo:'Things to do in winter'},summer:{btn:'☀️ Summer',alt:'From Alpe Giumello, above Casargo: Lake Como at your feet',cap:'From Alpe Giumello: Lake Como at your feet',todo:'Things to do in summer'}},
+ es:{winter:{btn:'❄️ Invierno',alt:'Cresta nevada del Monte Legnone con el Lago de Como al fondo',cap:'Desde el Monte Legnone: la nieve y el Lago de Como',todo:'Qué hacer en invierno'},summer:{btn:'☀️ Verano',alt:'Desde el Alpe Giumello, sobre Casargo: el Lago de Como a tus pies',cap:'Desde el Alpe Giumello: el Lago de Como a tus pies',todo:'Qué hacer en verano'}}
+};
+const GALLERY_TXT={
+ it:{winter:[['Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone','Piani di Bobbio: le piste da sci'],['La chiesetta del Pian delle Betulle tra la neve, con le cime innevate','Pian delle Betulle d\'inverno'],['Sciare in Alta Valsassina: in seggiovia tra i boschi innevati','Sugli impianti dell\'Alta Valsassina'],['Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']],summer:[['Alpe di Paglio e Monte Cimone di Margno, Casargo','Alpe di Paglio, sopra Casargo'],['Il gruppo della Grigna','Il gruppo della Grigna'],['La passeggiata fiorita sul lungolago di Varenna, Lago di Como','La passeggiata fiorita di Varenna'],['Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']]},
+ en:{winter:[['The ski slopes of Piani di Bobbio below Monte Zuccone','Piani di Bobbio: the ski slopes'],['The little church of Pian delle Betulle in the snow, with snowy peaks','Pian delle Betulle in winter'],['Skiing in Alta Valsassina: on the chairlift through snowy woods','On the Alta Valsassina lifts'],['Snowy ridge of Monte Legnone with Lake Como in the background','Monte Legnone and Lake Como']],summer:[['Alpe di Paglio and Monte Cimone di Margno, Casargo','Alpe di Paglio, above Casargo'],['The Grigna mountain group','The Grigna group'],['The flower-lined promenade on the Varenna lakefront, Lake Como','The flower promenade of Varenna'],['Snowy ridge of Monte Legnone with Lake Como in the background','Monte Legnone and Lake Como']]},
+ es:{winter:[['Las pistas de esquí de Piani di Bobbio bajo el Monte Zuccone','Piani di Bobbio: las pistas de esquí'],['La pequeña iglesia del Pian delle Betulle entre la nieve, con las cumbres nevadas','Pian delle Betulle en invierno'],['Esquí en Alta Valsassina: en telesilla entre bosques nevados','En los remontes de Alta Valsassina'],['Cresta nevada del Monte Legnone con el Lago de Como al fondo','Monte Legnone y Lago de Como']],summer:[['Alpe di Paglio y Monte Cimone di Margno, Casargo','Alpe di Paglio, sobre Casargo'],['El grupo de la Grigna','El grupo de la Grigna'],['El paseo florido del paseo lacustre de Varenna, Lago de Como','El paseo florido de Varenna'],['Cresta nevada del Monte Legnone con el Lago de Como al fondo','Monte Legnone y Lago de Como']]}
+};
+const BAND_TXT={
+ it:{winter:'Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina',summer:'Alpe di Paglio e Monte Cimone di Margno sopra Casargo'},
+ en:{winter:'The frozen pond in the snows of Alta Valsassina',summer:'Alpe di Paglio and Monte Cimone di Margno above Casargo'},
+ es:{winter:'El estanque helado entre las nieves de Alta Valsassina',summer:'Alpe di Paglio y Monte Cimone di Margno sobre Casargo'}
+};
+const EXP_INTRO_TXT={
+ it:{winter:'Quattro modi di vivere Casargo d\'inverno.',summer:'Sei modi di vivere Casargo, in ogni stagione.'},
+ en:{winter:'Four ways to enjoy Casargo in winter.',summer:'Six ways to enjoy Casargo, in every season.'},
+ es:{winter:'Cuatro formas de vivir Casargo en invierno.',summer:'Seis formas de vivir Casargo, en cada estación.'}
+};
+const WEATHER_TXT={
+ it:{0:'sereno',1:'poco nuvoloso',2:'parzialmente nuvoloso',3:'nuvoloso',45:'nebbia',48:'nebbia',51:'pioviggine',53:'pioviggine',55:'pioviggine',61:'pioggia leggera',63:'pioggia',65:'pioggia forte',71:'neve leggera',73:'neve',75:'neve forte',80:'rovesci',81:'rovesci',82:'rovesci forti',95:'temporale'},
+ en:{0:'clear',1:'mostly clear',2:'partly cloudy',3:'overcast',45:'fog',48:'fog',51:'drizzle',53:'drizzle',55:'drizzle',61:'light rain',63:'rain',65:'heavy rain',71:'light snow',73:'snow',75:'heavy snow',80:'showers',81:'showers',82:'heavy showers',95:'thunderstorm'},
+ es:{0:'despejado',1:'poco nublado',2:'parcialmente nublado',3:'nublado',45:'niebla',48:'niebla',51:'llovizna',53:'llovizna',55:'llovizna',61:'lluvia ligera',63:'lluvia',65:'lluvia fuerte',71:'nieve ligera',73:'nieve',75:'nieve fuerte',80:'chubascos',81:'chubascos',82:'chubascos fuertes',95:'tormenta'}
+};
+let lastWeather=null;
+function renderWeather(){
+  const w=document.getElementById('weather'); if(!w||!lastWeather) return;
+  const desc=WEATHER_TXT[LANG][lastWeather.weather_code]||'';
+  w.textContent=MSG[LANG].weatherNow+Math.round(lastWeather.temperature_2m)+'°'+(desc?' · '+desc:'');
+  w.hidden=false;
+}
+const META_TXT={
+ index:{it:['Villa Carino — Valsassina','Villa Carino, casa vacanze a Casargo, in Valsassina: foto, servizi, prezzi e prenotazione diretta su WhatsApp o e-mail.'],en:['Villa Carino — Valsassina','Villa Carino, a holiday home in Casargo, Valsassina: photos, amenities, prices and direct booking by WhatsApp or email.'],es:['Villa Carino — Valsassina','Villa Carino, casa de vacaciones en Casargo, en Valsassina: fotos, servicios, precios y reserva directa por WhatsApp o correo.']},
+ privacy:{it:['Privacy e condizioni — Villa Carino','Privacy e condizioni di prenotazione di Villa Carino, casa in affitto a Casargo, Valsassina.'],en:['Privacy and terms — Villa Carino','Privacy and booking terms for Villa Carino, a holiday rental in Casargo, Valsassina.'],es:['Privacidad y condiciones — Villa Carino','Privacidad y condiciones de reserva de Villa Carino, casa de alquiler en Casargo, Valsassina.']}
+};
+const IT_ORIG={};
+function setLang(l){
+  if(!TR[l]&&l!=='it') l='it';
+  LANG=l;
+  try{localStorage.setItem('vc-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    el.innerHTML=(l==='it')?IT_ORIG[k]:(TR[l][k]||IT_ORIG[k]);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const k=el.getAttribute('data-i18n-ph');
+    el.placeholder=(l==='it')?IT_ORIG[k]:(TR[l][k]||IT_ORIG[k]);
+  });
+  document.querySelectorAll('.lang-btns button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  const page=location.pathname.indexOf('privacy')>=0?'privacy':'index';
+  const m=META_TXT[page][l];
+  document.title=m[0];
+  const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',m[1]);
+  setSeason(season);
+  renderWeather();
+}
+function initLang(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{IT_ORIG[el.getAttribute('data-i18n')]=el.innerHTML});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{IT_ORIG[el.getAttribute('data-i18n-ph')]=el.placeholder});
+  let l='it';
+  try{l=localStorage.getItem('vc-lang')||''}catch(e){}
+  if(!l){const n=(navigator.language||'it').toLowerCase(); l=n.indexOf('es')===0?'es':(n.indexOf('it')===0?'it':'en')}
+  setLang(l);
+}
+const TR={
+en:{
+k1:'<b>Villa Carino</b><small>CASARGO · VALSASSINA · LAKE COMO</small>',
+k3:'The house',k4:'The area',k5:'Experiences',k6:'Giumello',k7:'Book',
+k8:'Casargo · Alta Valsassina · Lake Como',
+k9:'Villa Carino, your retreat in Valsassina.',
+k10:'Mornings on the slopes or the trails, afternoons on Lake Como. Real mountains, the lake a stone\'s throw away, in every season.',
+k11:'Check availability',k12:'Message us on WhatsApp',
+k14:'above sea level',k16:'from Lake Como',k18:'from the cable car to Pian delle Betulle',k19:'4 seasons',k20:'of nature and relaxation',
+k21:'The house',k22:'Everything you need to feel at home. Photos of the rooms are coming soon.',
+k23:'Sleeps',k24:'To be completed',k25:'Bedrooms and bathrooms',k26:'To be completed',k27:'Kitchen',k28:'To be completed',k29:'Amenities',k30:'To be completed (Wi-Fi, parking, heating…)',
+k31:'🌱 Our garden',k32:'The house has its own vegetable garden: when produce is available, you can buy it freshly picked.',
+k33:'🍷 Cellar and terrace',k34:'In the cellar you will find our cured meats and cheeses: perfect for an aperitivo on the terrace at sunset.',
+k35:'Per night',k36:'To be completed',k37:'Per week',k38:'To be completed',k39:'Minimum stay',k40:'To be completed',
+k41:'Booking here means dealing directly with us, no intermediaries: we confirm availability and the total price before any commitment.',
+k42:'Mornings up high, afternoons on Lake Como.',
+k43:'The area',k44:'Casargo is in Alta Valsassina, at 800 metres below Monte Legnone.',
+k45:'<span>Cable car to Pian delle Betulle (Margno)</span><b>5 min</b>',
+k46:'<span>Alpe di Paglio · Premana</span><b>about 10 min</b>',
+k47:'<span>Alpe Giumello (lake views)</span><b>about 15 min · 9 km</b>',
+k48:'<span>Bellano and Lake Como (station for Milan)</span><b>about 20 min · 13 km</b>',
+k49:'<span>Piani di Bobbio (ski) · Varenna</span><b>about 30 min · about 25 min</b>',
+k50:'<span>Lecco · Bergamo Orio al Serio Airport</span><b>about 30 min · about 1 h 10</b>',
+k51:'Villa Carino is at <b>Via Roma 33, 23831 Casargo (LC)</b>. Approximate driving times. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+33+23831+Casargo+LC" target="_blank" rel="noopener">Open the address in Google Maps</a>.',
+k52:'Experiences',
+k53:'🎿 Snow and adrenaline',
+k54:'Less than half an hour away (22 km), the <b>Piani di Bobbio</b>: this year the <b>new gondola from Barzio</b> (10-seat cabins, almost double the capacity: shorter queues and a 7-minute ride), <b>35 km of slopes</b> linked with Valtorta, a snowpark and 12 km of cross-country trails. <a href="https://www.pianidibobbio.com/" target="_blank" rel="noopener">Bobbio Ski Area</a>',
+k55:'🚡 Pian delle Betulle cable car',
+k56:'From Margno, just <b>5 minutes from the house</b>, the cable car climbs to about 1,500 metres. On <b>Monte Cimone</b> you can ski on both sides: at <b>Pian delle Betulle</b> the chairlift rises to 1,750 metres, with runs for all levels (the black Morosoi for experts); towards <b>Alpe di Paglio</b> ITAV is completing the new chairlift, and meanwhile there are beginner conveyor lifts and sledging. In summer, meadows and trails. <a href="https://www.amicidelpiandellebetulle.org/" target="_blank" rel="noopener">Discover Pian delle Betulle</a> · <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a>',
+k57:'🌲 Pian delle Betulle Adventure Park',
+k58:'At Pian delle Betulle, treetop courses for children, teenagers and adults, with safety equipment and briefing included: <b>Baby</b> ages 3–6 (€10/hour), <b>Aria &amp; Brezza</b> ages 7–13 (€19/2 hours), <b>Master</b> with Aria, Brezza and Vento (€30/3 hours) and <b>Adrenalina "Tornado &amp; Tifone"</b> from age 14 (€28/2 hours). Open June to September at weekends, daily in July and August. Perfect for families staying with us. <a href="https://altavalsassina.it/parco-avventura/" target="_blank" rel="noopener">Discover the Adventure Park</a>',
+k59:'🚵 Guided tours and e-bikes',
+k60:'With <b>Alta Valsassina ITAV</b> you rent an e-bike at <b>Alpe di Paglio</b> or at the Margno cable car and set off at altitude: guided tours with a certified instructor for small groups (4–6 people), up to <b>Pian delle Betulle</b>, <b>Alpe Ortighera</b> and <b>Rifugio Ombrega</b> — including the "All Experiences Tour" package with lunch at the refuge — and towards <b>Alpe Giumello</b>. Online booking on their website. And with <b>Tre Signori Tours</b> of Premana: Alpe Giumello, Val Biandino, Via del Ferro. <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a> · <a href="https://tresignoritours.com/e-bike-tours-guidati/" target="_blank" rel="noopener">Tre Signori Tours</a>',
+k61:'🧀 Flavours of the valley',
+k62:'For local shopping: the <b>Brental Mountain Market</b> in Margno (5 minutes, near the cable car) with local cheeses, cured meats, honey and caviadini biscuits. And at home, in the cellar, our cured meats and cheeses for an aperitivo on the terrace. The famous Valsassina cheeses can be bought at <b>Da Carozzi</b> in Pasturo (about 20 minutes, cheese shop with kitchen), at <b>Ciresa</b> in Introbio (about 15 minutes, Taleggio and Gorgonzola since 1927) and at <b>Gusto Valsassina</b> in Introbio (online shop too). <a href="https://m.facebook.com/brentalmarket" target="_blank" rel="noopener">Brental</a> · <a href="https://www.dacarozzi.it/" target="_blank" rel="noopener">Da Carozzi</a> · <a href="https://www.ciresa.it/it/" target="_blank" rel="noopener">Ciresa</a> · <a href="https://www.gustovalsassina.it/" target="_blank" rel="noopener">Gusto Valsassina</a>',
+k63:'🌿 Relaxation between lake and mountains',
+k64:'Walks on Lake Como in Bellano and Varenna and the <b>Orrido di Bellano</b> gorge: in summer the gorge with waterfalls and suspended walkways; at Christmas it lights up with <b>Orrido Ice Christmas</b> (28 November–28 February), ice-themed lights and scenery. <a href="https://www.orridobellano.eu/it/orrido-di-bellano/" target="_blank" rel="noopener">Orrido di Bellano</a>. And then panoramic trails and quiet villages.',
+k65:'<b>Skiing at Piani di Bobbio</b> — less than half an hour and the new gondola from Barzio: 10-seat cabins, shorter queues, 35 km of slopes, snowpark and cross-country. The largest ski area nearby.',
+k66:'<b>Skiing on Monte Cimone from Pian delle Betulle</b> — cable car from Margno (5 minutes from the house) and chairlift up to 1,750 metres: runs for all levels and the black Morosoi for experts.',
+k67:'<b>Alpe di Paglio with the children</b> — beginner conveyor lifts and sledging, 10 minutes from the house; ITAV is completing the new chairlift that will link Paglio to the summit, for skiing on both sides of Monte Cimone.',
+k68:'<b>Snowshoeing between Paglio and Betulle</b> — larch woods and views over the lake, with children too.',
+k69:'<b>Enjoying the lake in low season</b> — Bellano and Varenna without the crowds and the Orrido di Bellano lit up for Christmas; in the evening, the cured meats and cheeses from our cellar.',
+k70:'<b>Morning on the lake</b> — Bellano with its Orrido gorge, Varenna and the ferry to Bellagio and Menaggio.',
+k71:'<b>Afternoon at altitude</b> — trails and refuges between the Grigne and the Piani dei Resinelli.',
+k72:'<b>Alpe Giumello</b> — a terrace over Lake Como, paragliding for the brave, <b>tubing</b> on inflatable rings and the <b>Giant Bench</b> of Alpe Chiaro: an easy walk for a photo with views of Lake Como, the Grigna and Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">The giant bench</a>.',
+k73:'<b>Alpe di Paglio and Pian delle Betulle</b> — meadows, woods and refuge cuisine.',
+k74:'<b>Villages and flavours</b> — Premana, alpine cheeses and quiet evenings in the village.',
+k75:'Use the ❄️/☀️ button at the top to see the other season.',
+k76:'Alpe Giumello',k77:'Our terrace over Lake Como, 15 minutes from the house',
+k78:'You can drive right up to over 1,500 metres, with parking at the top: meadows, fresh air and a panorama that on clear days reaches as far as the Matterhorn and Monte Rosa. The alp is cared for by the Alpe Giumello Association and the Friends of Giumello.',
+k79:'🛟 Tubing',
+k80:'The inflatable-ring descent, open all year even without snow: safe fun for children, teenagers and adults. Prices: 1 run €2, 3 runs €5, 7 runs €10, 10 runs €15. <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">Giumello tubing</a>',
+k81:'🪑 The Giant Bench',
+k82:'Big Bench #223 of Alpe Chiaro, red and white: an easy walk from the car park to sit with your legs dangling in front of Lake Como, the Grigna and Monte Rosa. The photo to take home. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">The giant bench</a>',
+k83:'🌳 Playground and trails',
+k84:'A wooden playground among the meadows for little ones and panoramic trails for everyone: the Monte Muggio Loop (7.8 km) and the Path to the Cross. <a href="https://www.alpegiumello.it/sentieri/" target="_blank" rel="noopener">Giumello trails</a>',
+k85:'🍽️ Refuges and paragliding',
+k86:'For eating at altitude: Rifugio Shambalà, Ristoro Genio and Capanna Vittoria, with local dishes and terraces over the lake. And for the brave, paragliding flights above Lake Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a>',
+k87:'Book',k88:'Tell us when you would like to come: we will reply with availability and the total price.',
+k89:'Quick questions:',k90:'Availability and prices',k91:'What is included',k92:'How to get here',
+k93:'Send request on WhatsApp',k94:'Send request by email',
+k95:'How do I book?',k96:'Fill in the form or message us on WhatsApp: we will reply with availability and the total price. The booking is confirmed only after our OK.',
+k97:'How do I get to Casargo?',k98:'By car from Lecco (about 30 minutes) up the Valsassina valley, or from the SS36 exiting at Bellano and then towards Taceno. The nearest station is Bellano, with direct trains to Milan.',
+k99:'Check-in and check-out times, pets, house rules?',k100:'Check-in, check-out and house rules are agreed together when you book: tell us your needs in the form.',
+k106:'<b>Villa Carino</b><br>Casargo (LC), Valsassina<br>Email: <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a><br>WhatsApp: <a href="#" onclick="openContact(\'whatsapp\',WAQ.info);return false;">347 579 ••16</a><br>Phone: <a href="#" onclick="openContact(\'tel\',\'\');return false;">347 579 ••16</a><noscript><br>To contact us, enable JavaScript or message us on Instagram @fazzini84.</noscript>',
+k107:'The details you send us are used only to reply to your booking request. <a href="privacy.html">Privacy and terms</a>.<br>Area photos: Wikimedia Commons (free licences) and Alta Valsassina ITAV (altavalsassina.it). Photos of the house are coming soon.',
+k108:'Photo coming soon',
+k109:'Name',k110:'Phone',k111:'Arrival',k112:'Departure',k113:'Guests',k114:'Notes',
+k115:'Special needs, pets, arrival times…',
+p1:'VALSASSINA · LAKE COMO',p2:'Back to the home page',p3:'Privacy and terms',p4:'Who we are',
+p5:'Villa Carino, Casargo (LC), Valsassina. For any question about your data, write to us at <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> or on WhatsApp at <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
+p6:'What data we collect',
+p7:'When you send a booking request, the details you enter (name, phone, dates, guests, notes) are used only to reply to you and manage the booking. The request is sent from your own mail app or WhatsApp: this website has no server storing your data.',
+p8:'Cookies',p9:'This website uses no profiling cookies and no advertising tracking tools.',
+p10:'Booking terms',
+p11:'A request sent from the website is not a confirmed booking: we reply with availability and the total price, and the booking is completed with our confirmation. Prices, minimum stay, check-in and check-out times and cancellation terms are those shown on the main page and in our reply.',
+p12:'Your rights',
+p13:'You can ask us at any time to see, correct or delete your data. Write to us at <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a>: we will reply as soon as possible.',
+p14:'<b>Villa Carino</b><br>Casargo (LC), Valsassina<br>Email: <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a><br>WhatsApp: <a href="#" onclick="openContact(\'whatsapp\',WAQ.info);return false;">347 579 ••16</a><br>Phone: <a href="#" onclick="openContact(\'tel\',\'\');return false;">347 579 ••16</a><noscript><br>To contact us, enable JavaScript or message us on Instagram @fazzini84.</noscript>',
+p15:'The details you send us are used only to reply to your booking request.'
+},
+es:{
+k1:'<b>Villa Carino</b><small>CASARGO · VALSASSINA · LAGO DE COMO</small>',
+k3:'La casa',k4:'El territorio',k5:'Experiencias',k6:'Giumello',k7:'Reservar',
+k8:'Casargo · Alta Valsassina · Lago de Como',
+k9:'Villa Carino, tu refugio en Valsassina.',
+k10:'Por la mañana en las pistas o en los senderos, por la tarde en el Lago de Como. Montaña de verdad, el lago a un paso, en cada estación.',
+k11:'Pide disponibilidad',k12:'Escríbenos por WhatsApp',
+k14:'de altitud',k16:'del Lago de Como',k18:'del teleférico al Pian delle Betulle',k19:'4 estaciones',k20:'de naturaleza y relax',
+k21:'La casa',k22:'Todo lo necesario para sentirse como en casa. Las fotos de los ambientes llegan pronto.',
+k23:'Plazas',k24:'Por completar',k25:'Dormitorios y baños',k26:'Por completar',k27:'Cocina',k28:'Por completar',k29:'Servicios',k30:'Por completar (Wi-Fi, aparcamiento, calefacción…)',
+k31:'🌱 Nuestro huerto',k32:'En la casa está nuestro huerto: cuando hay, puedes comprar los productos de temporada recién recogidos.',
+k33:'🍷 Bodega y terraza',k34:'En la bodega encontrarás nuestros embutidos y quesos: perfectos para un aperitivo en la terraza al atardecer.',
+k35:'Por noche',k36:'Por completar',k37:'Por semana',k38:'Por completar',k39:'Estancia mínima',k40:'Por completar',
+k41:'Reservando desde aquí hablas directamente con nosotros, sin intermediarios: te confirmamos disponibilidad y precio total antes de cualquier compromiso.',
+k42:'Por la mañana en lo alto, por la tarde en el Lago de Como.',
+k43:'El territorio',k44:'Casargo está en Alta Valsassina, a 800 metros bajo el Monte Legnone.',
+k45:'<span>Teleférico al Pian delle Betulle (Margno)</span><b>5 min</b>',
+k46:'<span>Alpe di Paglio · Premana</span><b>unos 10 min</b>',
+k47:'<span>Alpe Giumello (vista al lago)</span><b>unos 15 min · 9 km</b>',
+k48:'<span>Bellano y Lago de Como (estación para Milán)</span><b>unos 20 min · 13 km</b>',
+k49:'<span>Piani di Bobbio (esquí) · Varenna</span><b>unos 30 min · unos 25 min</b>',
+k50:'<span>Lecco · Aeropuerto de Bérgamo Orio al Serio</span><b>unos 30 min · aprox. 1 h 10</b>',
+k51:'Villa Carino está en <b>Via Roma 33, 23831 Casargo (LC)</b>. Tiempos aproximados en coche. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+33+23831+Casargo+LC" target="_blank" rel="noopener">Abre la dirección en Google Maps</a>.',
+k52:'Experiencias',
+k53:'🎿 Nieve y adrenalina',
+k54:'A menos de media hora (22 km), los <b>Piani di Bobbio</b>: este año la <b>nueva telecabina desde Barzio</b> (cabinas de 10 plazas, casi el doble de capacidad: menos colas y subida en 7 minutos), <b>35 km de pistas</b> conectadas con Valtorta, snowpark y 12 km de esquí de fondo. <a href="https://www.pianidibobbio.com/" target="_blank" rel="noopener">Bobbio Ski Area</a>',
+k55:'🚡 Teleférico del Pian delle Betulle',
+k56:'Desde Margno, a solo <b>5 minutos de casa</b>, el teleférico sube a unos 1.500 metros. En el <b>Monte Cimone</b> se esquía en ambas vertientes: en el <b>Pian delle Betulle</b> el telesilla sube a 1.750 metros, con pistas para todos los niveles (la negra Morosoi para expertos); hacia el <b>Alpe di Paglio</b> ITAV está completando el nuevo telesilla, y mientras tanto hay cintas para principiantes y trineos. En verano, prados y senderos. <a href="https://www.amicidelpiandellebetulle.org/" target="_blank" rel="noopener">Descubre el Pian delle Betulle</a> · <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a>',
+k57:'🌲 Parque de Aventura del Pian delle Betulle',
+k58:'En el Pian delle Betulle, circuitos suspendidos entre los árboles para niños, jóvenes y adultos, con equipo de seguridad y briefing incluidos: <b>Baby</b> 3–6 años (10 €/hora), <b>Aria &amp; Brezza</b> 7–13 años (19 €/2 horas), <b>Master</b> con Aria, Brezza y Vento (30 €/3 horas) y <b>Adrenalina "Tornado &amp; Tifone"</b> desde los 14 años (28 €/2 horas). Abierto de junio a septiembre los fines de semana, todos los días en julio y agosto. Perfecto para las familias que se alojan con nosotros. <a href="https://altavalsassina.it/parco-avventura/" target="_blank" rel="noopener">Descubre el Parque de Aventura</a>',
+k59:'🚵 Rutas guiadas y e-bikes',
+k60:'Con <b>Alta Valsassina ITAV</b> alquilas la e-bike en el <b>Alpe di Paglio</b> o en el teleférico de Margno y sales en altura: rutas guiadas con instructor certificado para grupos pequeños (4–6 personas), hasta el <b>Pian delle Betulle</b>, el <b>Alpe Ortighera</b> y el <b>Refugio Ombrega</b> — también con el paquete "All Experiences Tour" con almuerzo en el refugio — y hacia el <b>Alpe Giumello</b>. Reserva en línea en su web. Y con <b>Tre Signori Tours</b> de Premana: Alpe Giumello, Val Biandino, Via del Ferro. <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a> · <a href="https://tresignoritours.com/e-bike-tours-guidati/" target="_blank" rel="noopener">Tre Signori Tours</a>',
+k61:'🧀 Sabores del valle',
+k62:'Para la compra típica: el <b>Brental Mountain Market</b> en Margno (5 minutos, cerca del teleférico) con quesos locales, embutidos, miel y caviadini. Y en casa, en la bodega, nuestros embutidos y quesos para el aperitivo en la terraza. Los famosos quesos de Valsassina se compran en <b>Da Carozzi</b> en Pasturo (unos 20 minutos, quesería con cocina), en <b>Ciresa</b> en Introbio (unos 15 minutos, Taleggio y Gorgonzola desde 1927) y en <b>Gusto Valsassina</b> en Introbio (también tienda en línea). <a href="https://m.facebook.com/brentalmarket" target="_blank" rel="noopener">Brental</a> · <a href="https://www.dacarozzi.it/" target="_blank" rel="noopener">Da Carozzi</a> · <a href="https://www.ciresa.it/it/" target="_blank" rel="noopener">Ciresa</a> · <a href="https://www.gustovalsassina.it/" target="_blank" rel="noopener">Gusto Valsassina</a>',
+k63:'🌿 Relax entre lago y montes',
+k64:'Paseos junto al Lago de Como en Bellano y Varenna y el <b>Orrido di Bellano</b>: en verano la garganta con cascadas y pasarelas suspendidas; en Navidad se ilumina con <b>Orrido Ice Christmas</b> (28 de noviembre–28 de febrero), luces y escenografías de temática helada. <a href="https://www.orridobellano.eu/it/orrido-di-bellano/" target="_blank" rel="noopener">Orrido di Bellano</a>. Y después senderos panorámicos y pueblos tranquilos.',
+k65:'<b>Esquí en los Piani di Bobbio</b> — menos de media hora y la nueva telecabina desde Barzio: cabinas de 10 plazas, menos colas, 35 km de pistas, snowpark y fondo. El dominio esquiable más grande de la zona.',
+k66:'<b>Esquí en el Monte Cimone desde el Pian delle Betulle</b> — teleférico desde Margno (5 minutos de casa) y telesilla hasta 1.750 metros: pistas para todos los niveles y la negra Morosoi para expertos.',
+k67:'<b>Alpe di Paglio con los niños</b> — cintas para principiantes y trineos, a 10 minutos de casa; ITAV está completando el nuevo telesilla que conectará Paglio con la cima, para esquiar en ambas vertientes del Cimone.',
+k68:'<b>Raquetas entre Paglio y Betulle</b> — bosques de alerces y vistas al lago, también con niños.',
+k69:'<b>Disfrutar el lago en temporada baja</b> — Bellano y Varenna sin multitudes y el Orrido di Bellano iluminado por Navidad; por la noche, los embutidos y quesos de nuestra bodega.',
+k70:'<b>Mañana en el lago</b> — Bellano con su Orrido, Varenna y el ferri a Bellagio y Menaggio.',
+k71:'<b>Tarde en altura</b> — senderos y refugios entre las Grigne y los Piani dei Resinelli.',
+k72:'<b>Alpe Giumello</b> — terraza sobre el Lago de Como, parapente para los valientes, el <b>tubing</b> en flotadores y el <b>Banco Gigante</b> del Alpe Chiaro: un paseo fácil para la foto con vistas al Lago de Como, la Grigna y el Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">El banco gigante</a>.',
+k73:'<b>Alpe di Paglio y Pian delle Betulle</b> — prados, bosques y cocina de refugio.',
+k74:'<b>Pueblos y sabores</b> — Premana, quesos de pasto y tardes tranquilas en el pueblo.',
+k75:'Usa el botón ❄️/☀️ de arriba para ver la otra estación.',
+k76:'Alpe Giumello',k77:'Nuestra terraza sobre el Lago de Como, a 15 minutos de casa',
+k78:'Se llega en coche hasta más de 1.500 metros, con aparcamiento en la cima: prados, aire puro y un panorama que en los días despejados llega hasta el Cervino y el Monte Rosa. El alpe lo cuidan la Asociación Alpe Giumello y los Amigos de Giumello.',
+k79:'🛟 Tubing',
+k80:'El descenso en flotadores, activo todo el año incluso sin nieve: diversión segura para niños, jóvenes y adultos. Tarifas: 1 descenso 2 €, 3 descensos 5 €, 7 descensos 10 €, 10 descensos 15 €. <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">El tubing de Giumello</a>',
+k81:'🪑 Banco Gigante',
+k82:'La Big Bench #223 del Alpe Chiaro, roja y blanca: un paseo fácil desde el aparcamiento para sentarse con las piernas colgando frente al Lago de Como, la Grigna y el Monte Rosa. La foto para llevarse a casa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">El banco gigante</a>',
+k83:'🌳 Parque infantil y senderos',
+k84:'Un parque infantil de madera entre los prados para los más pequeños y senderos panorámicos para todos: el Anillo del Monte Muggio (7,8 km) y el Sendero a la Cruz. <a href="https://www.alpegiumello.it/sentieri/" target="_blank" rel="noopener">Senderos de Giumello</a>',
+k85:'🍽️ Refugios y parapente',
+k86:'Para comer en altura: Refugio Shambalà, Ristoro Genio y Capanna Vittoria, con platos locales y terrazas sobre el lago. Y para los valientes, vuelos en parapente sobre el Lago de Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a>',
+k87:'Reservar',k88:'Dinos cuándo te gustaría venir: te respondemos con disponibilidad y precio total.',
+k89:'Preguntas rápidas:',k90:'Disponibilidad y precios',k91:'Qué incluye',k92:'Cómo llegar',
+k93:'Enviar solicitud por WhatsApp',k94:'Enviar solicitud por correo',
+k95:'¿Cómo reservo?',k96:'Completa el formulario o escríbenos por WhatsApp: te respondemos con disponibilidad y precio total. La reserva se confirma solo tras nuestro ok.',
+k97:'¿Cómo llego a Casargo?',k98:'En coche desde Lecco (unos 30 minutos) subiendo por Valsassina, o desde la SS36 con salida en Bellano y luego hacia Taceno. La estación más cercana es Bellano, con trenes directos a Milán.',
+k99:'¿Horarios de llegada y salida, mascotas, normas?',k100:'La entrada, la salida y las normas de la casa las acordamos juntos al reservar: cuéntanos tus necesidades en el formulario.',
+k106:'<b>Villa Carino</b><br>Casargo (LC), Valsassina<br>Correo: <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a><br>WhatsApp: <a href="#" onclick="openContact(\'whatsapp\',WAQ.info);return false;">347 579 ••16</a><br>Teléfono: <a href="#" onclick="openContact(\'tel\',\'\');return false;">347 579 ••16</a><noscript><br>Para contactarnos activa JavaScript o escríbenos en Instagram @fazzini84.</noscript>',
+k107:'Los datos que nos envías sirven solo para responder a tu solicitud de reserva. <a href="privacy.html">Privacidad y condiciones</a>.<br>Fotos del territorio: Wikimedia Commons (licencias libres) y Alta Valsassina ITAV (altavalsassina.it). Las fotos de la casa llegan pronto.',
+k108:'Foto próximamente',
+k109:'Nombre',k110:'Teléfono',k111:'Llegada',k112:'Salida',k113:'Huéspedes',k114:'Notas',
+k115:'Necesidades especiales, mascotas, horarios…',
+p1:'VALSASSINA · LAGO DE COMO',p2:'Volver a la página principal',p3:'Privacidad y condiciones',p4:'Quiénes somos',
+p5:'Villa Carino, Casargo (LC), Valsassina. Para cualquier pregunta sobre tus datos, escríbenos a <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> o por WhatsApp al <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
+p6:'Qué datos recogemos',
+p7:'Cuando envías una solicitud de reserva, los datos que introduces (nombre, teléfono, fechas, huéspedes, notas) se usan solo para responderte y gestionar la reserva. La solicitud parte de tu aplicación de correo o de WhatsApp: este sitio no tiene un servidor que almacene tus datos.',
+p8:'Cookies',p9:'Este sitio no usa cookies de perfilado ni herramientas de seguimiento publicitario.',
+p10:'Condiciones de reserva',
+p11:'La solicitud enviada desde el sitio no es una reserva confirmada: te respondemos con disponibilidad y precio total, y la reserva se concluye con nuestra confirmación. Precios, estancia mínima, horarios de entrada y salida y condiciones de cancelación son los indicados en la página principal y en nuestra respuesta.',
+p12:'Tus derechos',
+p13:'Puedes pedirnos en cualquier momento ver, corregir o cancelar tus datos. Escríbenos a <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a>: te respondemos lo antes posible.',
+p14:'<b>Villa Carino</b><br>Casargo (LC), Valsassina<br>Correo: <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a><br>WhatsApp: <a href="#" onclick="openContact(\'whatsapp\',WAQ.info);return false;">347 579 ••16</a><br>Teléfono: <a href="#" onclick="openContact(\'tel\',\'\');return false;">347 579 ••16</a><noscript><br>Para contactarnos activa JavaScript o escríbenos en Instagram @fazzini84.</noscript>',
+p15:'Los datos que nos envías sirven solo para responder a tu solicitud de reserva.'
+}};
