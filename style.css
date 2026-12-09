@@ -67,3 +67,18 @@ footer a{color:#ffe9a8}
 .faq details{background:#fff;border:1px solid #e3ddc8;border-radius:12px;padding:16px 20px;margin:10px 0}
 .faq summary{font:600 17px var(--sans);color:var(--pine);cursor:pointer}
 .faq p{color:var(--muted);margin:10px 0 0}
+
+/* Temi stagionali */
+:root{--hero1:#1d3a56;--hero2:#12283e}
+html[data-season="summer"]{--pine:#33261a;--moss:#8a6d3b;--sand:#f6eedd;--cream:#fdf9f0;--gold:#c99b3f;--hero1:#4a3520;--hero2:#2c1f12}
+html[data-season="winter"]{--pine:#16324f;--moss:#4d7ca8;--sand:#e9f1f8;--cream:#f7fafc;--gold:#d9a441;--hero1:#1d3a56;--hero2:#0f2237}
+.hero{background:linear-gradient(160deg,var(--hero1),var(--pine) 60%,var(--hero2))}
+.kicker{letter-spacing:.24em;font:600 12px var(--sans);color:#ffe9a8;margin:0 0 10px}
+.weather{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:40px;padding:6px 16px;font:600 15px var(--sans);color:#fff}
+.season-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:40px;padding:8px 16px;font:600 14px var(--sans);cursor:pointer}
+.season-btn:hover{background:rgba(255,255,255,.26)}
+.hero-photo{margin:0;border:none;background:none;display:block;min-height:0}
+.hero-photo img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:16px;display:block}
+.hero-photo figcaption{margin-top:8px;font-size:14px;color:#dfe9d8;text-align:center}
+.terr-gallery figure{margin:0}
+.terr-gallery figcaption{margin-top:6px;font-size:14px;color:var(--muted);text-align:center}

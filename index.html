@@ -15,6 +15,7 @@
 <body>
 <header>
  <div class="brand"><b>Appartamento a Casargo</b><small>VALSASSINA · LAGO DI COMO</small></div>
+ <button id="seasonToggle" class="season-btn" onclick="toggleSeason()" aria-label="Cambia stagione">❄️ Inverno</button>
  <nav>
   <a href="#foto">Foto</a>
   <a href="#appartamento">L'appartamento</a>
@@ -27,12 +28,17 @@
 <main>
  <div class="hero">
   <div>
+   <p class="kicker">Casargo · Alta Valsassina · Lago di Como</p>
    <h1>Il tuo rifugio in Valsassina.</h1>
    <p>Un appartamento accogliente a Casargo: la mattina sulle piste o sui sentieri, il pomeriggio sul Lago di Como. Montagna vera, lago a un passo, in ogni stagione.</p>
+   <p class="weather" id="weather" hidden></p>
    <a class="cta" href="#prenota">Richiedi disponibilità</a>
    <a class="cta wa" href="#" onclick="openContact('whatsapp','Ciao, vorrei informazioni sull\'appartamento a Casargo');return false;">Scrivici su WhatsApp</a>
   </div>
-  <div class="hero-photo" role="img" aria-label="Foto dell'appartamento in arrivo">Foto in arrivo</div>
+  <figure class="hero-photo">
+   <img id="heroImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg/1280px-Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg" alt="La Grigna innevata con il Rifugio Brioschi">
+   <figcaption id="heroCap">La Grigna d'inverno, sopra la Valsassina</figcaption>
+  </figure>
  </div>
 
  <section class="stats" aria-label="Casargo in numeri">
@@ -81,6 +87,12 @@
    <div class="card"><h3>🍂 Primavera e autunno</h3><p>Colori e silenzio: trekking all'Alpe Giumello (terrazza naturale sul Lario, anche per parapendio), faggi monumentali, formaggi e sapori della Valsassina, Premana e le sue tradizioni.</p></div>
    <div class="card"><h3>🏔️ A due passi</h3><p>Alpe di Paglio e Rifugio Santa Rita, Val Biandino e Pizzo dei Tre Signori, Monte Muggio, la chiesa millenaria di Santa Margherita a Somadino. Lecco è a 27 km, Milano a circa 80 km.</p></div>
   </div>
+  <div class="gallery terr-gallery">
+   <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg" alt="Alpe di Paglio e Monte Cimone di Margno, Casargo" loading="lazy"><figcaption>Alpe di Paglio, sopra Casargo</figcaption></figure>
+   <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/019-Gruppo_Grigna.jpg/1280px-019-Gruppo_Grigna.jpg" alt="Il gruppo della Grigna" loading="lazy"><figcaption>Il gruppo della Grigna</figcaption></figure>
+   <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Varenna_and_mountain_from_ferry.jpg/960px-Varenna_and_mountain_from_ferry.jpg" alt="Varenna sul Lago di Como vista dal traghetto" loading="lazy"><figcaption>Varenna, sul Lago di Como</figcaption></figure>
+   <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/084_Somadino_di_Casargo_-_Chiesa_di_S.ta_Margherita.jpg/960px-084_Somadino_di_Casargo_-_Chiesa_di_S.ta_Margherita.jpg" alt="Chiesa di Santa Margherita a Somadino, Casargo" loading="lazy"><figcaption>Santa Margherita a Somadino, XI secolo</figcaption></figure>
+  </div>
   <p class="note">Casargo è la base giusta per chi vuole la montagna autentica senza rinunciare al lago: la mattina in quota, il pomeriggio sul Lario.</p>
  </section>
 
@@ -91,15 +103,22 @@
    <div class="card"><h3>🧀 Sapori della valle</h3><p>Formaggi d'alpeggio e prodotti della Valsassina nei caseifici e nelle botteghe dei dintorni, rifugi con cucina tipica, Premana e le sue tradizioni artigiane.</p></div>
    <div class="card"><h3>🌿 Relax tra lago e monti</h3><p>Passeggiate sul Lago di Como a Bellano e Varenna (circa 15–20 minuti), l'Orrido di Bellano, sentieri panoramici e borghi tranquilli per ricaricarsi.</p></div>
   </div>
-  <div class="head" style="margin-top:44px"><h2>Da fare in inverno</h2></div>
-  <ol class="todo">
+  <div class="head" style="margin-top:44px"><h2 id="todoTitle">Da fare in inverno</h2></div>
+  <ol class="todo" data-season-list="winter">
    <li><b>Sciare ai Piani di Bobbio</b> — funivia da Barzio, piste per tutti i livelli.</li>
    <li><b>Ciaspolare all'Alpe di Paglio</b> — boschi e panorami, anche con i bambini.</li>
    <li><b>Salire al Pian delle Betulle</b> — funivia da Margno, neve e silenzio.</li>
    <li><b>Godersi il lago in bassa stagione</b> — Bellano e Varenna senza folla.</li>
    <li><b>Rilassarsi in paese</b> — bar, ristoranti e negozi a pochi minuti.</li>
   </ol>
-  <p class="note">In estate la lista cambia: lago la mattina, sentieri e rifugi dopo pranzo. Chiedici un consiglio: conosciamo bene la valle.</p>
+  <ol class="todo" data-season-list="summer" hidden>
+   <li><b>Mattina sul lago</b> — Bellano e Varenna, traghetto per Bellagio e Menaggio.</li>
+   <li><b>Pomeriggio in quota</b> — sentieri e rifugi tra Grigne e Piani dei Resinelli.</li>
+   <li><b>Alpe Giumello</b> — terrazza sul Lario, parapendio per chi osa.</li>
+   <li><b>Alpe di Paglio e Pian delle Betulle</b> — prati, boschi e cucina di rifugio.</li>
+   <li><b>Borghi e sapori</b> — Premana, formaggi d'alpeggio e serate tranquille in paese.</li>
+  </ol>
+  <p class="note">Usa il pulsante ❄️/☀️ in alto per vedere l'altra stagione. Chiedici un consiglio: conosciamo bene la valle.</p>
  </section>
 
  <section id="prenota" class="alt">
@@ -159,7 +178,8 @@
   Telefono: <a href="#" onclick="openContact('tel','');return false;">347 579 ••16</a><noscript><br>Per contattarci attiva JavaScript o scrivici su Instagram @fazzini84.</noscript>
  </div>
  <div class="foot-note">
-  I dati che ci invii servono solo a rispondere alla tua richiesta di prenotazione. <a href="privacy.html">Privacy e condizioni</a>.
+  I dati che ci invii servono solo a rispondere alla tua richiesta di prenotazione. <a href="privacy.html">Privacy e condizioni</a>.<br>
+  Foto del territorio: Wikimedia Commons (licenze libere). Le foto dell'appartamento arrivano presto.
  </div>
 </footer>
 <script src="app.js"></script>
