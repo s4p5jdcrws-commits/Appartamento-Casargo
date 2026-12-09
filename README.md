@@ -1,6 +1,6 @@
-# Appartamento a Casargo
+# Villa Carino
 
-Sito vetrina per l'appartamento in affitto a Casargo (LC), in Valsassina.
+Sito vetrina per Villa Carino in affitto a Casargo (LC), in Valsassina.
 Pubblicato con GitHub Pages: https://s4p5jdcrws-commits.github.io/Appartamento-Casargo/
 
 ## Come funziona
