@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appartamento a Casargo — Valsassina</title>
+<meta name="description" content="Appartamento in affitto a Casargo, in Valsassina: foto, servizi, prezzi e prenotazione diretta su WhatsApp o e-mail.">
+<link rel="canonical" href="https://s4p5jdcrws-commits.github.io/Appartamento-Casargo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Appartamento a Casargo — Valsassina">
+<meta property="og:description" content="Appartamento in affitto a Casargo, in Valsassina: foto, servizi, prezzi e prenotazione diretta.">
+<meta property="og:url" content="https://s4p5jdcrws-commits.github.io/Appartamento-Casargo/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><b>Appartamento a Casargo</b><small>VALSASSINA · LAGO DI COMO</small></div>
+ <nav>
+  <a href="#foto">Foto</a>
+  <a href="#appartamento">L'appartamento</a>
+  <a href="#prezzi">Prezzi</a>
+  <a href="#prenota">Prenota</a>
+ </nav>
+</header>
+<main>
+ <div class="hero">
+  <div>
+   <h1>Il tuo rifugio in Valsassina.</h1>
+   <p>Un appartamento accogliente a Casargo, tra montagne, sentieri e il Lago di Como a pochi minuti. Perfetto per weekend, vacanze e soggiorni di lavoro.</p>
+   <a class="cta" href="#prenota">Richiedi disponibilità</a>
+   <a class="cta wa" href="#" onclick="openContact('whatsapp','Ciao, vorrei informazioni sull\'appartamento a Casargo');return false;">Scrivici su WhatsApp</a>
+  </div>
+  <div class="hero-photo" role="img" aria-label="Foto dell'appartamento in arrivo">Foto in arrivo</div>
+ </div>
+
+ <section id="foto">
+  <div class="head"><h2>Foto</h2><p>Gli ambienti dell'appartamento.</p></div>
+  <div class="gallery" id="gallery">
+   <div class="ph">Foto in arrivo</div>
+   <div class="ph">Foto in arrivo</div>
+   <div class="ph">Foto in arrivo</div>
+   <div class="ph">Foto in arrivo</div>
+  </div>
+ </section>
+
+ <section id="appartamento" class="alt">
+  <div class="head"><h2>L'appartamento</h2><p>Tutto quello che serve per sentirsi a casa.</p></div>
+  <div class="grid">
+   <div class="card"><h3>Posti letto</h3><p id="beds">Da completare</p></div>
+   <div class="card"><h3>Camere e bagni</h3><p id="rooms">Da completare</p></div>
+   <div class="card"><h3>Cucina</h3><p id="kitchen">Da completare</p></div>
+   <div class="card"><h3>Servizi</h3><p id="amenities">Da completare (Wi-Fi, parcheggio, riscaldamento…)</p></div>
+  </div>
+  <p class="note" id="description">Descrizione in arrivo.</p>
+ </section>
+
+ <section id="prezzi">
+  <div class="head"><h2>Prezzi</h2><p>Tariffe trasparenti, senza sorprese.</p></div>
+  <div class="grid">
+   <div class="card"><h3>Per notte</h3><p class="price" id="priceNight">Da completare</p></div>
+   <div class="card"><h3>Per settimana</h3><p class="price" id="priceWeek">Da completare</p></div>
+   <div class="card"><h3>Soggiorno minimo</h3><p class="price" id="minStay">Da completare</p></div>
+  </div>
+  <p class="note">Check-in e check-out da concordare. Per periodi lunghi o richieste particolari, scrivici: troviamo insieme la soluzione migliore.</p>
+ </section>
+
+ <section id="prenota" class="alt">
+  <div class="head"><h2>Prenota</h2><p>Dicci quando vorresti venire: ti rispondiamo con disponibilità e prezzo totale.</p></div>
+  <form id="bookingForm" class="booking">
+   <label>Nome <input id="bkName" required autocomplete="name"></label>
+   <label>Telefono <input id="bkPhone" required autocomplete="tel"></label>
+   <label>Arrivo <input id="bkFrom" type="date" required></label>
+   <label>Partenza <input id="bkTo" type="date" required></label>
+   <label>Ospiti <input id="bkGuests" type="number" min="1" value="2" required></label>
+   <label class="wide">Note <input id="bkNotes" placeholder="Esigenze particolari, animali, orari…"></label>
+   <div class="actions wide">
+    <button type="button" class="cta wa" onclick="sendBookingWhatsApp()">Invia richiesta su WhatsApp</button>
+    <button type="button" class="cta" onclick="sendBookingEmail()">Invia richiesta per e-mail</button>
+   </div>
+   <p class="note wide" id="bkResult"></p>
+  </form>
+ </section>
+
+ <section>
+  <div class="head"><h2>Dove siamo</h2><p>Casargo (LC), in Valsassina.</p></div>
+  <p class="note" id="location">Indirizzo e indicazioni in arrivo. Nei dintorni: sentieri e rifugi della Valsassina, piste da sci di Bobbio e Piani di Artavaggio, Lago di Como e Lecco.</p>
+ </section>
+</main>
+<footer>
+ <div>
+  <b>Appartamento a Casargo</b><br>
+  Casargo (LC), Valsassina<br>
+  E-mail: <a href="#" onclick="openContact('email','');return false;">Marcofazzini [at] me.com</a><br>
+  WhatsApp: <a href="#" onclick="openContact('whatsapp','Ciao, vorrei informazioni sull\'appartamento a Casargo');return false;">347 579 ••16</a><br>
+  Telefono: <a href="#" onclick="openContact('tel','');return false;">347 579 ••16</a><noscript><br>Per contattarci attiva JavaScript o scrivici su Instagram @fazzini84.</noscript>
+ </div>
+ <div class="foot-note">
+  I dati che ci invii servono solo a rispondere alla tua richiesta di prenotazione. <a href="privacy.html">Privacy e condizioni</a>.
+ </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
