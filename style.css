@@ -143,3 +143,7 @@ section{padding:40px 6%}
 
 /* Attivita non disponibili in inverno: nascoste nella stagione invernale */
 html[data-season="winter"] .summer-only{display:none}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{border-radius:50%;flex:0 0 auto;background:#f6f1e7}
+.brand-text{display:flex;flex-direction:column}
