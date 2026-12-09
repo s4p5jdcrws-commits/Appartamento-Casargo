@@ -133,3 +133,7 @@ section{padding:40px 6%}
 /* Numeri hero in striscia orizzontale */
 .hero .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
 @media (max-width:760px){.hero .stats{grid-template-columns:1fr 1fr}}
+
+/* Contrasto testo hero sulle foto chiare */
+.hero::after{background:linear-gradient(90deg,rgba(10,25,40,.45),rgba(10,25,40,.12) 60%),linear-gradient(180deg,rgba(10,25,40,.15),rgba(10,25,40,.5))}
+.hero-panel{text-shadow:0 1px 12px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
