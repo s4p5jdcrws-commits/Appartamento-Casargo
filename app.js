@@ -41,7 +41,7 @@ function validateBooking(b){
 }
 
 function bookingText(b){
-  return 'Richiesta di prenotazione — Appartamento a Casargo\n' +
+  return 'Richiesta di prenotazione — Villa Carino\n' +
     'Nome: ' + b.name + '\n' +
     'Telefono: ' + b.phone + '\n' +
     'Arrivo: ' + b.fmt(b.from) + '\n' +
@@ -66,7 +66,7 @@ function sendBookingWhatsApp(){
 function sendBookingEmail(){
   const b = bookingLines();
   if(!validateBooking(b)) return;
-  const subject = 'Richiesta di prenotazione — Appartamento a Casargo';
+  const subject = 'Richiesta di prenotazione — Villa Carino';
   location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bookingText(b));
   document.getElementById('bkResult').textContent = 'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.';
 }
