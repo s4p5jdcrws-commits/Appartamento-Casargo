@@ -75,7 +75,7 @@ function sendBookingEmail(){
 // ===== Stagioni e meteo =====
 const SEASONS={
   winter:{btn:'❄️ Inverno',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg',alt:'Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo',cap:'Dal Monte Legnone: la neve e il Lago di Como',todo:'Da fare in inverno'},
-  summer:{btn:'☀️ Estate',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/084_Somadino_di_Casargo_-_Chiesa_di_S.ta_Margherita.jpg/1280px-084_Somadino_di_Casargo_-_Chiesa_di_S.ta_Margherita.jpg',alt:'Chiesa di Santa Margherita a Somadino, Casargo, in estate',cap:'Santa Margherita a Somadino, la chiesa millenaria di Casargo',todo:'Da fare in estate'}
+  summer:{btn:'☀️ Estate',img:'hero-casargo.jpg',alt:'Casargo dall\'alto tra le montagne della Valsassina',cap:'Casargo dall\'alto, tra le montagne della Valsassina',todo:'Da fare in estate'}
 };
 let season=(new Date().getMonth()>=10||new Date().getMonth()<=2)?'winter':'summer';
 function setSeason(s){
