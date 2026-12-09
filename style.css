@@ -137,3 +137,6 @@ section{padding:40px 6%}
 /* Contrasto testo hero sulle foto chiare */
 .hero::after{background:linear-gradient(90deg,rgba(10,25,40,.45),rgba(10,25,40,.12) 60%),linear-gradient(180deg,rgba(10,25,40,.15),rgba(10,25,40,.5))}
 .hero-panel{text-shadow:0 1px 12px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
+
+/* Fascia foto: inquadra meglio la croce del Cimone */
+.band-bg{object-position:center 30%}
