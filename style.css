@@ -91,7 +91,7 @@ nav{gap:10px 30px;font-size:19px}
 .season-btn{font-size:16px;padding:10px 20px}
 .hero{display:block;position:relative;min-height:82vh;padding:0;background-image:linear-gradient(180deg,rgba(10,25,40,.18),rgba(10,25,40,.55)),var(--hero-img);background-size:cover;background-position:center;color:#fff}
 html[data-season="winter"]{--hero-img:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg')}
-html[data-season="summer"]{--hero-img:url('hero-casargo.jpg')}
+html[data-season="summer"]{--hero-img:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg/1920px-Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg')}
 .hero-panel{max-width:640px;margin:0 6%;padding:110px 0 40px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .hero-panel h1{font-size:clamp(44px,7vw,76px)}
 .hero-panel p{font-size:20px;max-width:540px}
@@ -133,3 +133,7 @@ section{padding:40px 6%}
 /* Numeri hero in striscia orizzontale */
 .hero .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
 @media (max-width:760px){.hero .stats{grid-template-columns:1fr 1fr}}
+
+/* Contrasto testo hero sulle foto chiare */
+.hero::after{background:linear-gradient(90deg,rgba(10,25,40,.45),rgba(10,25,40,.12) 60%),linear-gradient(180deg,rgba(10,25,40,.15),rgba(10,25,40,.5))}
+.hero-panel{text-shadow:0 1px 12px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.5)}
