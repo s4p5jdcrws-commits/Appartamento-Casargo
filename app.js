@@ -100,8 +100,8 @@ function setSeason(s){
 const GALLERIES={
   winter:[
     ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Piani_di_bobbio_piste.jpg/1280px-Piani_di_bobbio_piste.jpg','Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone','Piani di Bobbio: le piste da sci'],
-    ['https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/019-Gruppo_Grigna.jpg/1280px-019-Gruppo_Grigna.jpg','Il gruppo della Grigna innevato','Il gruppo della Grigna innevato'],
-    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ciaspolatore_e_Rifugio_Cazzaniga_Merlini%2C_Piani_di_Artavaggio_%28Lecco%2C_Lombardia%29_1649_m.s.l.m._innevati._2016-03-19.jpg/1280px-Ciaspolatore_e_Rifugio_Cazzaniga_Merlini%2C_Piani_di_Artavaggio_%28Lecco%2C_Lombardia%29_1649_m.s.l.m._innevati._2016-03-19.jpg','Ciaspolata nella neve ai Piani di Artavaggio, verso il Rifugio Cazzaniga Merlini','Ciaspolate ai Piani di Artavaggio'],
+    ['https://altavalsassina.it/wp-content/uploads/2023/03/slide3_inverno_altavalsassina.jpg','La chiesetta del Pian delle Betulle tra la neve, con le cime innevate','Pian delle Betulle d\'inverno'],
+    ['https://altavalsassina.it/wp-content/uploads/2023/03/slide2_inverno_altavalsassina.jpg','Sciare in Alta Valsassina: in seggiovia tra i boschi innevati','Sugli impianti dell\'Alta Valsassina'],
     ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg','Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']
   ],
   summer:[
@@ -112,7 +112,7 @@ const GALLERIES={
   ]
 };
 const BANDS={
-  winter:['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Piani_di_bobbio_piste.jpg/1280px-Piani_di_bobbio_piste.jpg','Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone'],
+  winter:['https://altavalsassina.it/wp-content/uploads/2023/03/slide1_inverno_altavalsassina.jpg','Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina'],
   summer:['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno sopra Casargo']
 };
 const EXP_INTRO={
