@@ -70,3 +70,35 @@ function sendBookingEmail(){
   location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bookingText(b));
   document.getElementById('bkResult').textContent = 'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.';
 }
+
+
+// ===== Stagioni e meteo =====
+const SEASONS={
+  winter:{btn:'❄️ Inverno',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg/1280px-Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg',alt:'La Grigna innevata con il Rifugio Brioschi',cap:"La Grigna d'inverno, sopra la Valsassina",todo:'Da fare in inverno'},
+  summer:{btn:'☀️ Estate',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Varenna_2016-06-25_5557.jpg/1280px-Varenna_2016-06-25_5557.jpg',alt:'Varenna e il Lago di Como in estate',cap:'Varenna e il Lago di Como, a 20 minuti',todo:'Da fare in estate'}
+};
+let season=(new Date().getMonth()>=10||new Date().getMonth()<=2)?'winter':'summer';
+function setSeason(s){
+  season=s;
+  document.documentElement.dataset.season=s;
+  const d=SEASONS[s];
+  const btn=document.getElementById('seasonToggle'); if(btn) btn.textContent=d.btn;
+  const img=document.getElementById('heroImg'); if(img){img.src=d.img;img.alt=d.alt}
+  const cap=document.getElementById('heroCap'); if(cap) cap.textContent=d.cap;
+  const t=document.getElementById('todoTitle'); if(t) t.textContent=d.todo;
+  document.querySelectorAll('[data-season-list]').forEach(el=>{el.hidden=el.dataset.seasonList!==s});
+}
+function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
+document.addEventListener('DOMContentLoaded',()=>{
+  setSeason(season);
+  const w=document.getElementById('weather');
+  if(w&&window.fetch){
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=46.08&longitude=9.41&current=temperature_2m,weather_code&timezone=Europe%2FRome')
+      .then(r=>r.json()).then(d=>{
+        const c=d&&d.current; if(!c) return;
+        const desc={0:'sereno',1:'poco nuvoloso',2:'parzialmente nuvoloso',3:'nuvoloso',45:'nebbia',48:'nebbia',51:'pioviggine',53:'pioviggine',55:'pioviggine',61:'pioggia leggera',63:'pioggia',65:'pioggia forte',71:'neve leggera',73:'neve',75:'neve forte',80:'rovesci',81:'rovesci',82:'rovesci forti',95:'temporale'}[c.weather_code]||'';
+        w.textContent='Ora a Casargo: '+Math.round(c.temperature_2m)+'°'+(desc?' · '+desc:'');
+        w.hidden=false;
+      }).catch(()=>{});
+  }
+});
