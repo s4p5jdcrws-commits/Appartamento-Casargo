@@ -20,17 +20,18 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" as="image" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg/1920px-Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg">
 <link rel="preload" as="image" href="https://altavalsassina.it/wp-content/uploads/2023/03/slide1_inverno_altavalsassina.jpg">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header>
- <div class="brand"><img class="brand-logo" src="logo-profilo.png" alt="Logo Villa Carino" width="52" height="52"><span class="brand-text"><b>Villa Carino</b><small>CASARGO · VALSASSINA · LAGO DI COMO</small></span></div>
+ <div class="brand"><img class="brand-logo" src="logo-profilo.png" alt="Logo Villa Carino" width="52" height="52"><span class="brand-text" data-i18n="k1"><b>Villa Carino</b><small>CASARGO · VALSASSINA · LAGO DI COMO</small></span></div>
  <button id="seasonToggle" class="season-btn" onclick="toggleSeason()" aria-label="Cambia stagione">❄️ Inverno</button>
+ <div class="lang-btns" role="group" aria-label="Lingua / Language / Idioma"><button type="button" data-lang="it" onclick="setLang('it')">IT</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button><button type="button" data-lang="es" onclick="setLang('es')">ES</button></div>
  <nav>
-  <a href="#appartamento">La casa</a>
-  <a href="#territorio">Territorio</a>
-  <a href="#esperienze">Esperienze</a><a href="#giumello">Giumello</a>
-  <a href="#prenota">Prenota</a>
+  <a href="#appartamento" data-i18n="k3">La casa</a>
+  <a href="#territorio" data-i18n="k4">Territorio</a>
+  <a href="#esperienze" data-i18n="k5">Esperienze</a><a href="#giumello" data-i18n="k6">Giumello</a>
+  <a href="#prenota" data-i18n="k7">Prenota</a>
  </nav>
 </header>
 <main>
@@ -38,53 +39,53 @@
  <div class="hero">
   <img class="hero-bg" id="heroImg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg" alt="Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo">
   <div class="hero-panel">
-   <p class="kicker">Casargo · Alta Valsassina · Lago di Como</p>
-   <h1>Villa Carino, il tuo rifugio in Valsassina.</h1>
-   <p>La mattina sulle piste o sui sentieri, il pomeriggio sul Lago di Como. Montagna vera, lago a un passo, in ogni stagione.</p>
+   <p class="kicker" data-i18n="k8">Casargo · Alta Valsassina · Lago di Como</p>
+   <h1 data-i18n="k9">Villa Carino, il tuo rifugio in Valsassina.</h1>
+   <p data-i18n="k10">La mattina sulle piste o sui sentieri, il pomeriggio sul Lago di Como. Montagna vera, lago a un passo, in ogni stagione.</p>
    <p class="weather" id="weather" hidden></p>
    <div>
-    <a class="cta" href="#prenota">Richiedi disponibilità</a>
-    <a class="cta wa" href="#" onclick="openContact('whatsapp','Ciao, vorrei informazioni su Villa Carino');return false;">Scrivici su WhatsApp</a>
+    <a class="cta" href="#prenota" data-i18n="k11">Richiedi disponibilità</a>
+    <a class="cta wa" href="#" onclick="openContact('whatsapp',WAQ.info);return false;" data-i18n="k12">Scrivici su WhatsApp</a>
    </div>
   </div>
   <p class="hero-cap" id="heroCap">Dal Monte Legnone: la neve e il Lago di Como</p>
   <div class="stats" aria-label="Casargo in numeri">
-   <div><b>800 m</b><span>di quota</span></div>
-   <div><b>13 km</b><span>dal Lago di Como</span></div>
-   <div><b>5 min</b><span>dalla funivia per le Betulle</span></div>
-   <div><b>4 stagioni</b><span>di natura e relax</span></div>
+   <div><b data-i18n="k13">800 m</b><span data-i18n="k14">di quota</span></div>
+   <div><b data-i18n="k15">13 km</b><span data-i18n="k16">dal Lago di Como</span></div>
+   <div><b data-i18n="k17">5 min</b><span data-i18n="k18">dalla funivia per le Betulle</span></div>
+   <div><b data-i18n="k19">4 stagioni</b><span data-i18n="k20">di natura e relax</span></div>
   </div>
  </div>
 
  <section id="appartamento">
-  <div class="head"><h2>La casa</h2><p>Tutto quello che serve per sentirsi a casa. Le foto degli ambienti arrivano presto.</p></div>
+  <div class="head"><h2 data-i18n="k21">La casa</h2><p data-i18n="k22">Tutto quello che serve per sentirsi a casa. Le foto degli ambienti arrivano presto.</p></div>
   <div class="gallery" id="gallery">
-   <div class="ph">Foto in arrivo</div>
-   <div class="ph">Foto in arrivo</div>
-   <div class="ph">Foto in arrivo</div>
-   <div class="ph">Foto in arrivo</div>
+   <div class="ph" data-i18n="k108">Foto in arrivo</div>
+   <div class="ph" data-i18n="k108">Foto in arrivo</div>
+   <div class="ph" data-i18n="k108">Foto in arrivo</div>
+   <div class="ph" data-i18n="k108">Foto in arrivo</div>
   </div>
   <div class="grid" style="margin-top:16px">
-   <div class="card"><h3>Posti letto</h3><p id="beds">Da completare</p></div>
-   <div class="card"><h3>Camere e bagni</h3><p id="rooms">Da completare</p></div>
-   <div class="card"><h3>Cucina</h3><p id="kitchen">Da completare</p></div>
-   <div class="card"><h3>Servizi</h3><p id="amenities">Da completare (Wi-Fi, parcheggio, riscaldamento…)</p></div>
-   <div class="card summer-only"><h3>🌱 Orto di casa</h3><p>Nella villa c'è il nostro orto: quando ci sono, puoi acquistare i prodotti di stagione appena raccolti.</p></div>
-   <div class="card"><h3>🍷 Cantina e terrazzo</h3><p>In cantina trovi i nostri salumi e formaggi: perfetti per un aperitivo in terrazzo al tramonto.</p></div>
-   <div class="card"><h3>Per notte</h3><p class="price" id="priceNight">Da completare</p></div>
-   <div class="card"><h3>Per settimana</h3><p class="price" id="priceWeek">Da completare</p></div>
-   <div class="card"><h3>Soggiorno minimo</h3><p class="price" id="minStay">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k23">Posti letto</h3><p id="beds" data-i18n="k24">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k25">Camere e bagni</h3><p id="rooms" data-i18n="k26">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k27">Cucina</h3><p id="kitchen" data-i18n="k28">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k29">Servizi</h3><p id="amenities" data-i18n="k30">Da completare (Wi-Fi, parcheggio, riscaldamento…)</p></div>
+   <div class="card summer-only"><h3 data-i18n="k31">🌱 Orto di casa</h3><p data-i18n="k32">Nella villa c'è il nostro orto: quando ci sono, puoi acquistare i prodotti di stagione appena raccolti.</p></div>
+   <div class="card"><h3 data-i18n="k33">🍷 Cantina e terrazzo</h3><p data-i18n="k34">In cantina trovi i nostri salumi e formaggi: perfetti per un aperitivo in terrazzo al tramonto.</p></div>
+   <div class="card"><h3 data-i18n="k35">Per notte</h3><p class="price" id="priceNight" data-i18n="k36">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k37">Per settimana</h3><p class="price" id="priceWeek" data-i18n="k38">Da completare</p></div>
+   <div class="card"><h3 data-i18n="k39">Soggiorno minimo</h3><p class="price" id="minStay" data-i18n="k40">Da completare</p></div>
   </div>
-  <p class="note">Prenotando da qui parli direttamente con noi, senza intermediari: ti confermiamo disponibilità e prezzo totale prima di qualsiasi impegno.</p>
+  <p class="note" data-i18n="k41">Prenotando da qui parli direttamente con noi, senza intermediari: ti confermiamo disponibilità e prezzo totale prima di qualsiasi impegno.</p>
  </section>
 
  <div class="photo-band">
   <img class="band-bg" id="bandImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg" alt="Alpe di Paglio e Monte Cimone di Margno sopra Casargo" loading="lazy">
-  <p>La mattina in quota, il pomeriggio sul Lario.</p>
+  <p data-i18n="k42">La mattina in quota, il pomeriggio sul Lario.</p>
  </div>
 
  <section id="territorio">
-  <div class="head"><h2>Il territorio</h2><p>Casargo è in Alta Valsassina, a 800 metri sotto il Monte Legnone.</p></div>
+  <div class="head"><h2 data-i18n="k43">Il territorio</h2><p data-i18n="k44">Casargo è in Alta Valsassina, a 800 metri sotto il Monte Legnone.</p></div>
   <div class="gallery terr-gallery">
    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg" alt="Alpe di Paglio e Monte Cimone di Margno, Casargo" loading="lazy"><figcaption>Alpe di Paglio, sopra Casargo</figcaption></figure>
    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/019-Gruppo_Grigna.jpg/1280px-019-Gruppo_Grigna.jpg" alt="Il gruppo della Grigna" loading="lazy"><figcaption>Il gruppo della Grigna</figcaption></figure>
@@ -92,96 +93,96 @@
    <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg" alt="Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo" loading="lazy"><figcaption>Monte Legnone e Lago di Como</figcaption></figure>
   </div>
   <ul class="times">
-   <li><span>Funivia per il Pian delle Betulle (Margno)</span><b>5 min</b></li>
-   <li><span>Alpe di Paglio · Premana</span><b>circa 10 min</b></li>
-   <li><span>Alpe Giumello (panorama sul lago)</span><b>circa 15 min · 9 km</b></li>
-   <li><span>Bellano e Lago di Como (stazione per Milano)</span><b>circa 20 min · 13 km</b></li>
-   <li><span>Piani di Bobbio (sci) · Varenna</span><b>circa 30 min · circa 25 min</b></li>
-   <li><span>Lecco · Aeroporto Orio al Serio</span><b>circa 30 min · circa 1 ora e 10</b></li>
+   <li data-i18n="k45"><span>Funivia per il Pian delle Betulle (Margno)</span><b>5 min</b></li>
+   <li data-i18n="k46"><span>Alpe di Paglio · Premana</span><b>circa 10 min</b></li>
+   <li data-i18n="k47"><span>Alpe Giumello (panorama sul lago)</span><b>circa 15 min · 9 km</b></li>
+   <li data-i18n="k48"><span>Bellano e Lago di Como (stazione per Milano)</span><b>circa 20 min · 13 km</b></li>
+   <li data-i18n="k49"><span>Piani di Bobbio (sci) · Varenna</span><b>circa 30 min · circa 25 min</b></li>
+   <li data-i18n="k50"><span>Lecco · Aeroporto Orio al Serio</span><b>circa 30 min · circa 1 ora e 10</b></li>
   </ul>
-  <p class="note" id="location">Villa Carino è in <b>Via Roma 33, 23831 Casargo (LC)</b>. Tempi indicativi in auto. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+33+23831+Casargo+LC" target="_blank" rel="noopener">Apri l'indirizzo su Google Maps</a>.</p>
+  <p class="note" id="location" data-i18n="k51">Villa Carino è in <b>Via Roma 33, 23831 Casargo (LC)</b>. Tempi indicativi in auto. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Roma+33+23831+Casargo+LC" target="_blank" rel="noopener">Apri l'indirizzo su Google Maps</a>.</p>
  </section>
 
  <section id="esperienze" class="alt">
-  <div class="head"><h2>Esperienze</h2><p id="expIntro">Sei modi di vivere Casargo, in ogni stagione.</p></div>
+  <div class="head"><h2 data-i18n="k52">Esperienze</h2><p id="expIntro">Sei modi di vivere Casargo, in ogni stagione.</p></div>
   <div class="grid">
-   <div class="card"><h3>🎿 Neve e adrenalina</h3><p>A meno di mezz'ora (22 km), i <b>Piani di Bobbio</b>: quest'anno la <b>nuova cabinovia da Barzio</b> (cabine da 10 posti, quasi il doppio della portata: meno code e salita in 7 minuti), <b>35 km di piste</b> collegate con Valtorta, snowpark e 12 km di fondo. <a href="https://www.pianidibobbio.com/" target="_blank" rel="noopener">Bobbio Ski Area</a></p></div>
-   <div class="card"><h3>🚡 Funivia Pian delle Betulle</h3><p>Da Margno, a soli <b>5 minuti da casa</b>, la funivia sale a circa 1.500 metri. Sul <b>Monte Cimone</b> si scia su entrambi i versanti: al <b>Pian delle Betulle</b> la seggiovia sale a 1.750 metri, con piste per tutti i livelli (la nera Morosoi per gli esperti); verso l'<b>Alpe di Paglio</b> ITAV sta completando la nuova seggiovia, e intanto ci sono tappeti per principianti e slittino. D'estate, prati e sentieri. <a href="https://www.amicidelpiandellebetulle.org/" target="_blank" rel="noopener">Scopri il Pian delle Betulle</a> · <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a></p></div>
-   <div class="card summer-only"><h3>🌲 Parco Avventura Pian delle Betulle</h3><p>Al Pian delle Betulle, percorsi sospesi tra gli alberi per bambini, ragazzi e adulti, con attrezzatura di sicurezza e briefing inclusi: <b>Baby</b> 3–6 anni (10 €/ora), <b>Aria &amp; Brezza</b> 7–13 anni (19 €/2 ore), <b>Master</b> con Aria, Brezza e Vento (30 €/3 ore) e <b>Adrenalina "Tornado &amp; Tifone"</b> dai 14 anni (28 €/2 ore). Aperto da giugno a settembre nei fine settimana, tutti i giorni a luglio e agosto. Perfetto per le famiglie che soggiornano da noi. <a href="https://altavalsassina.it/parco-avventura/" target="_blank" rel="noopener">Scopri il Parco Avventura</a></p></div>
-   <div class="card summer-only"><h3>🚵 Tour guidati ed e-bike</h3><p>Con <b>Alta Valsassina ITAV</b> noleggi l'e-bike all'<b>Alpe di Paglio</b> o alla funivia di Margno e parti in quota: tour guidati con istruttore certificato per piccoli gruppi (4–6 persone), fino al <b>Pian delle Betulle</b>, all'<b>Alpe Ortighera</b> e al <b>Rifugio Ombrega</b> — anche con il pacchetto "All Experiences Tour" con pranzo in rifugio — e verso l'<b>Alpe Giumello</b>. Prenotazione online sul loro sito. E con <b>Tre Signori Tours</b> di Premana: Alpe Giumello, Val Biandino, Via del Ferro. <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a> · <a href="https://tresignoritours.com/e-bike-tours-guidati/" target="_blank" rel="noopener">Tre Signori Tours</a></p></div>
-   <div class="card"><h3>🧀 Sapori della valle</h3><p>Per la spesa tipica: il <b>Brental Mountain Market</b> a Margno (5 minuti, vicino alla funivia) con formaggi nostrani, salumi, miele e caviadini. E a casa, in cantina, i nostri salumi e formaggi per l'aperitivo in terrazzo. I famosi formaggi valsassinesi si acquistano da <b>Da Carozzi</b> a Pasturo (circa 20 minuti, formaggeria con cucina), da <b>Ciresa</b> a Introbio (circa 15 minuti, Taleggio e Gorgonzola dal 1927) e da <b>Gusto Valsassina</b> a Introbio (anche shop online). <a href="https://m.facebook.com/brentalmarket" target="_blank" rel="noopener">Brental</a> · <a href="https://www.dacarozzi.it/" target="_blank" rel="noopener">Da Carozzi</a> · <a href="https://www.ciresa.it/it/" target="_blank" rel="noopener">Ciresa</a> · <a href="https://www.gustovalsassina.it/" target="_blank" rel="noopener">Gusto Valsassina</a></p></div>
-   <div class="card"><h3>🌿 Relax tra lago e monti</h3><p>Passeggiate sul Lago di Como a Bellano e Varenna e l'<b>Orrido di Bellano</b>: d'estate la gola con cascate e passerelle sospese; a Natale si accende con <b>Orrido Ice Christmas</b> (28 novembre–28 febbraio), luci e scenografie a tema ghiaccio. <a href="https://www.orridobellano.eu/it/orrido-di-bellano/" target="_blank" rel="noopener">Orrido di Bellano</a>. E poi sentieri panoramici e borghi tranquilli.</p></div>
+   <div class="card"><h3 data-i18n="k53">🎿 Neve e adrenalina</h3><p data-i18n="k54">A meno di mezz'ora (22 km), i <b>Piani di Bobbio</b>: quest'anno la <b>nuova cabinovia da Barzio</b> (cabine da 10 posti, quasi il doppio della portata: meno code e salita in 7 minuti), <b>35 km di piste</b> collegate con Valtorta, snowpark e 12 km di fondo. <a href="https://www.pianidibobbio.com/" target="_blank" rel="noopener">Bobbio Ski Area</a></p></div>
+   <div class="card"><h3 data-i18n="k55">🚡 Funivia Pian delle Betulle</h3><p data-i18n="k56">Da Margno, a soli <b>5 minuti da casa</b>, la funivia sale a circa 1.500 metri. Sul <b>Monte Cimone</b> si scia su entrambi i versanti: al <b>Pian delle Betulle</b> la seggiovia sale a 1.750 metri, con piste per tutti i livelli (la nera Morosoi per gli esperti); verso l'<b>Alpe di Paglio</b> ITAV sta completando la nuova seggiovia, e intanto ci sono tappeti per principianti e slittino. D'estate, prati e sentieri. <a href="https://www.amicidelpiandellebetulle.org/" target="_blank" rel="noopener">Scopri il Pian delle Betulle</a> · <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a></p></div>
+   <div class="card summer-only"><h3 data-i18n="k57">🌲 Parco Avventura Pian delle Betulle</h3><p data-i18n="k58">Al Pian delle Betulle, percorsi sospesi tra gli alberi per bambini, ragazzi e adulti, con attrezzatura di sicurezza e briefing inclusi: <b>Baby</b> 3–6 anni (10 €/ora), <b>Aria &amp; Brezza</b> 7–13 anni (19 €/2 ore), <b>Master</b> con Aria, Brezza e Vento (30 €/3 ore) e <b>Adrenalina "Tornado &amp; Tifone"</b> dai 14 anni (28 €/2 ore). Aperto da giugno a settembre nei fine settimana, tutti i giorni a luglio e agosto. Perfetto per le famiglie che soggiornano da noi. <a href="https://altavalsassina.it/parco-avventura/" target="_blank" rel="noopener">Scopri il Parco Avventura</a></p></div>
+   <div class="card summer-only"><h3 data-i18n="k59">🚵 Tour guidati ed e-bike</h3><p data-i18n="k60">Con <b>Alta Valsassina ITAV</b> noleggi l'e-bike all'<b>Alpe di Paglio</b> o alla funivia di Margno e parti in quota: tour guidati con istruttore certificato per piccoli gruppi (4–6 persone), fino al <b>Pian delle Betulle</b>, all'<b>Alpe Ortighera</b> e al <b>Rifugio Ombrega</b> — anche con il pacchetto "All Experiences Tour" con pranzo in rifugio — e verso l'<b>Alpe Giumello</b>. Prenotazione online sul loro sito. E con <b>Tre Signori Tours</b> di Premana: Alpe Giumello, Val Biandino, Via del Ferro. <a href="https://altavalsassina.it/" target="_blank" rel="noopener">Alta Valsassina ITAV</a> · <a href="https://tresignoritours.com/e-bike-tours-guidati/" target="_blank" rel="noopener">Tre Signori Tours</a></p></div>
+   <div class="card"><h3 data-i18n="k61">🧀 Sapori della valle</h3><p data-i18n="k62">Per la spesa tipica: il <b>Brental Mountain Market</b> a Margno (5 minuti, vicino alla funivia) con formaggi nostrani, salumi, miele e caviadini. E a casa, in cantina, i nostri salumi e formaggi per l'aperitivo in terrazzo. I famosi formaggi valsassinesi si acquistano da <b>Da Carozzi</b> a Pasturo (circa 20 minuti, formaggeria con cucina), da <b>Ciresa</b> a Introbio (circa 15 minuti, Taleggio e Gorgonzola dal 1927) e da <b>Gusto Valsassina</b> a Introbio (anche shop online). <a href="https://m.facebook.com/brentalmarket" target="_blank" rel="noopener">Brental</a> · <a href="https://www.dacarozzi.it/" target="_blank" rel="noopener">Da Carozzi</a> · <a href="https://www.ciresa.it/it/" target="_blank" rel="noopener">Ciresa</a> · <a href="https://www.gustovalsassina.it/" target="_blank" rel="noopener">Gusto Valsassina</a></p></div>
+   <div class="card"><h3 data-i18n="k63">🌿 Relax tra lago e monti</h3><p data-i18n="k64">Passeggiate sul Lago di Como a Bellano e Varenna e l'<b>Orrido di Bellano</b>: d'estate la gola con cascate e passerelle sospese; a Natale si accende con <b>Orrido Ice Christmas</b> (28 novembre–28 febbraio), luci e scenografie a tema ghiaccio. <a href="https://www.orridobellano.eu/it/orrido-di-bellano/" target="_blank" rel="noopener">Orrido di Bellano</a>. E poi sentieri panoramici e borghi tranquilli.</p></div>
   </div>
   <div class="head" style="margin-top:36px"><h2 id="todoTitle">Da fare in inverno</h2></div>
   <ol class="todo" data-season-list="winter">
-   <li><b>Sciare ai Piani di Bobbio</b> — meno di mezz'ora e la nuova cabinovia da Barzio: cabine da 10 posti, meno code, 35 km di piste, snowpark e fondo. Il comprensorio più grande della zona.</li>
-   <li><b>Sciare sul Cimone dal Pian delle Betulle</b> — funivia da Margno (5 minuti da casa) e seggiovia fino a 1.750 metri: piste per tutti i livelli e la nera Morosoi per gli esperti.</li>
-   <li><b>Alpe di Paglio con i bambini</b> — tappeti per principianti e slittino, a 10 minuti da casa; ITAV sta completando la nuova seggiovia che collegherà Paglio alla cima, per sciare sui due versanti del Cimone.</li>
-   <li><b>Ciaspolare tra Paglio e Betulle</b> — boschi di larici e panorami sul lago, anche con i bambini.</li>
-   <li><b>Godersi il lago in bassa stagione</b> — Bellano e Varenna senza folla e l'Orrido di Bellano illuminato per Natale; la sera, i salumi e i formaggi della nostra cantina.</li>
+   <li data-i18n="k65"><b>Sciare ai Piani di Bobbio</b> — meno di mezz'ora e la nuova cabinovia da Barzio: cabine da 10 posti, meno code, 35 km di piste, snowpark e fondo. Il comprensorio più grande della zona.</li>
+   <li data-i18n="k66"><b>Sciare sul Cimone dal Pian delle Betulle</b> — funivia da Margno (5 minuti da casa) e seggiovia fino a 1.750 metri: piste per tutti i livelli e la nera Morosoi per gli esperti.</li>
+   <li data-i18n="k67"><b>Alpe di Paglio con i bambini</b> — tappeti per principianti e slittino, a 10 minuti da casa; ITAV sta completando la nuova seggiovia che collegherà Paglio alla cima, per sciare sui due versanti del Cimone.</li>
+   <li data-i18n="k68"><b>Ciaspolare tra Paglio e Betulle</b> — boschi di larici e panorami sul lago, anche con i bambini.</li>
+   <li data-i18n="k69"><b>Godersi il lago in bassa stagione</b> — Bellano e Varenna senza folla e l'Orrido di Bellano illuminato per Natale; la sera, i salumi e i formaggi della nostra cantina.</li>
   </ol>
   <ol class="todo" data-season-list="summer" hidden>
-   <li><b>Mattina sul lago</b> — Bellano con il suo Orrido, Varenna e il traghetto per Bellagio e Menaggio.</li>
-   <li><b>Pomeriggio in quota</b> — sentieri e rifugi tra Grigne e Piani dei Resinelli.</li>
-   <li><b>Alpe Giumello</b> — terrazza sul Lario, parapendio per chi osa il <b>tubing</b> sui gommoni e la <b>Panchina Gigante</b> dell'Alpe Chiaro: una passeggiata facile per la foto con vista su Lago di Como, Grigna e Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">La panchina gigante</a>.</li>
-   <li><b>Alpe di Paglio e Pian delle Betulle</b> — prati, boschi e cucina di rifugio.</li>
-   <li><b>Borghi e sapori</b> — Premana, formaggi d'alpeggio e serate tranquille in paese.</li>
+   <li data-i18n="k70"><b>Mattina sul lago</b> — Bellano con il suo Orrido, Varenna e il traghetto per Bellagio e Menaggio.</li>
+   <li data-i18n="k71"><b>Pomeriggio in quota</b> — sentieri e rifugi tra Grigne e Piani dei Resinelli.</li>
+   <li data-i18n="k72"><b>Alpe Giumello</b> — terrazza sul Lario, parapendio per chi osa il <b>tubing</b> sui gommoni e la <b>Panchina Gigante</b> dell'Alpe Chiaro: una passeggiata facile per la foto con vista su Lago di Como, Grigna e Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">La panchina gigante</a>.</li>
+   <li data-i18n="k73"><b>Alpe di Paglio e Pian delle Betulle</b> — prati, boschi e cucina di rifugio.</li>
+   <li data-i18n="k74"><b>Borghi e sapori</b> — Premana, formaggi d'alpeggio e serate tranquille in paese.</li>
   </ol>
-  <p class="note">Usa il pulsante ❄️/☀️ in alto per vedere l'altra stagione.</p>
+  <p class="note" data-i18n="k75">Usa il pulsante ❄️/☀️ in alto per vedere l'altra stagione.</p>
  </section>
 
  <section id="giumello">
-  <div class="head"><h2>Alpe Giumello</h2><p>La nostra terrazza sul Lago di Como, a 15 minuti da casa</p></div>
-  <p class="note">Si arriva in auto fino a oltre 1.500 metri, con parcheggio in cima: prati, aria buona e un panorama che nelle giornate limpide arriva fino al Cervino e al Monte Rosa. L'alpe è curata dall'Associazione Alpe Giumello e dagli Amici di Giumello.</p>
+  <div class="head"><h2 data-i18n="k76">Alpe Giumello</h2><p data-i18n="k77">La nostra terrazza sul Lago di Como, a 15 minuti da casa</p></div>
+  <p class="note" data-i18n="k78">Si arriva in auto fino a oltre 1.500 metri, con parcheggio in cima: prati, aria buona e un panorama che nelle giornate limpide arriva fino al Cervino e al Monte Rosa. L'alpe è curata dall'Associazione Alpe Giumello e dagli Amici di Giumello.</p>
   <div class="grid">
-   <div class="card"><h3>🛟 Tubing</h3><p>La discesa sui gommoni, attiva tutto l'anno anche senza neve: divertimento sicuro per bambini, ragazzi e adulti. Tariffe: 1 corsa 2 €, 3 corse 5 €, 7 corse 10 €, 10 corse 15 €. <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">Il tubing del Giumello</a></p></div>
-   <div class="card"><h3>🪑 Panchina Gigante</h3><p>La Big Bench #223 dell'Alpe Chiaro, rossa e bianca: una passeggiata facile dal parcheggio per sedersi con le gambe a penzoloni davanti a Lago di Como, Grigna e Monte Rosa. La foto da portare a casa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">La panchina gigante</a></p></div>
-   <div class="card"><h3>🌳 Parco giochi e sentieri</h3><p>Un parco giochi in legno immerso nei prati per i più piccoli e sentieri panoramici per tutti: l'Anello del Monte Muggio (7,8 km) e il Sentiero per la Croce. <a href="https://www.alpegiumello.it/sentieri/" target="_blank" rel="noopener">Sentieri del Giumello</a></p></div>
-   <div class="card"><h3>🍽️ Rifugi e parapendio</h3><p>Per mangiare in quota: Rifugio Shambalà, Ristoro Genio e Capanna Vittoria, con piatti locali e terrazze sul lago. E per chi osa, i voli in parapendio sopra il Lario. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a></p></div>
+   <div class="card"><h3 data-i18n="k79">🛟 Tubing</h3><p data-i18n="k80">La discesa sui gommoni, attiva tutto l'anno anche senza neve: divertimento sicuro per bambini, ragazzi e adulti. Tariffe: 1 corsa 2 €, 3 corse 5 €, 7 corse 10 €, 10 corse 15 €. <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">Il tubing del Giumello</a></p></div>
+   <div class="card"><h3 data-i18n="k81">🪑 Panchina Gigante</h3><p data-i18n="k82">La Big Bench #223 dell'Alpe Chiaro, rossa e bianca: una passeggiata facile dal parcheggio per sedersi con le gambe a penzoloni davanti a Lago di Como, Grigna e Monte Rosa. La foto da portare a casa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">La panchina gigante</a></p></div>
+   <div class="card"><h3 data-i18n="k83">🌳 Parco giochi e sentieri</h3><p data-i18n="k84">Un parco giochi in legno immerso nei prati per i più piccoli e sentieri panoramici per tutti: l'Anello del Monte Muggio (7,8 km) e il Sentiero per la Croce. <a href="https://www.alpegiumello.it/sentieri/" target="_blank" rel="noopener">Sentieri del Giumello</a></p></div>
+   <div class="card"><h3 data-i18n="k85">🍽️ Rifugi e parapendio</h3><p data-i18n="k86">Per mangiare in quota: Rifugio Shambalà, Ristoro Genio e Capanna Vittoria, con piatti locali e terrazze sul lago. E per chi osa, i voli in parapendio sopra il Lario. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a></p></div>
   </div>
  </section>
 
  <section id="prenota">
-  <div class="head"><h2>Prenota</h2><p>Dicci quando vorresti venire: ti rispondiamo con disponibilità e prezzo totale.</p></div>
+  <div class="head"><h2 data-i18n="k87">Prenota</h2><p data-i18n="k88">Dicci quando vorresti venire: ti rispondiamo con disponibilità e prezzo totale.</p></div>
   <div class="chips">
-   <span>Domande rapide:</span>
-   <a href="#" onclick="openContact('whatsapp','Ciao, vorrei sapere disponibilità e prezzi per Villa Carino');return false;">Disponibilità e prezzi</a>
-   <a href="#" onclick="openContact('whatsapp','Ciao, cosa è incluso nel soggiorno?');return false;">Cosa è incluso</a>
-   <a href="#" onclick="openContact('whatsapp','Ciao, come si arriva a Villa Carino?');return false;">Come arrivare</a>
+   <span data-i18n="k89">Domande rapide:</span>
+   <a href="#" onclick="openContact('whatsapp',WAQ.prices);return false;" data-i18n="k90">Disponibilità e prezzi</a>
+   <a href="#" onclick="openContact('whatsapp',WAQ.included);return false;" data-i18n="k91">Cosa è incluso</a>
+   <a href="#" onclick="openContact('whatsapp',WAQ.arrive);return false;" data-i18n="k92">Come arrivare</a>
   </div>
   <form id="bookingForm" class="booking">
-   <label>Nome <input id="bkName" required autocomplete="name"></label>
-   <label>Telefono <input id="bkPhone" required autocomplete="tel"></label>
-   <label>Arrivo <input id="bkFrom" type="date" required></label>
-   <label>Partenza <input id="bkTo" type="date" required></label>
-   <label>Ospiti <input id="bkGuests" type="number" min="1" value="2" required></label>
-   <label class="wide">Note <input id="bkNotes" placeholder="Esigenze particolari, animali, orari…"></label>
+   <label><span data-i18n="k109">Nome</span> <input id="bkName" required autocomplete="name"></label>
+   <label><span data-i18n="k110">Telefono</span> <input id="bkPhone" required autocomplete="tel"></label>
+   <label><span data-i18n="k111">Arrivo</span> <input id="bkFrom" type="date" required></label>
+   <label><span data-i18n="k112">Partenza</span> <input id="bkTo" type="date" required></label>
+   <label><span data-i18n="k113">Ospiti</span> <input id="bkGuests" type="number" min="1" value="2" required></label>
+   <label class="wide"><span data-i18n="k114">Note</span> <input id="bkNotes" data-i18n-ph="k115" placeholder="Esigenze particolari, animali, orari…"></label>
    <div class="actions wide">
-    <button type="button" class="cta wa" onclick="sendBookingWhatsApp()">Invia richiesta su WhatsApp</button>
-    <button type="button" class="cta" onclick="sendBookingEmail()">Invia richiesta per e-mail</button>
+    <button type="button" class="cta wa" onclick="sendBookingWhatsApp()" data-i18n="k93">Invia richiesta su WhatsApp</button>
+    <button type="button" class="cta" onclick="sendBookingEmail()" data-i18n="k94">Invia richiesta per e-mail</button>
    </div>
    <p class="note wide" id="bkResult"></p>
   </form>
   <div class="faq" style="margin-top:28px">
-   <details><summary>Come prenoto?</summary><p>Compila il modulo o scrivici su WhatsApp: ti rispondiamo con disponibilità e prezzo totale. La prenotazione è confermata solo dopo il nostro ok.</p></details>
-   <details><summary>Come arrivo a Casargo?</summary><p>In auto da Lecco (circa 30 minuti) salendo la Valsassina, oppure dalla SS36 con uscita Bellano e poi verso Taceno. La stazione più vicina è Bellano, con treni diretti per Milano.</p></details>
-   <details><summary>Orari di arrivo e partenza, animali, regole?</summary><p>Check-in, check-out e regole di casa li concordiamo insieme alla prenotazione: scrivici le tue esigenze nel modulo.</p></details>
+   <details><summary data-i18n="k95">Come prenoto?</summary><p data-i18n="k96">Compila il modulo o scrivici su WhatsApp: ti rispondiamo con disponibilità e prezzo totale. La prenotazione è confermata solo dopo il nostro ok.</p></details>
+   <details><summary data-i18n="k97">Come arrivo a Casargo?</summary><p data-i18n="k98">In auto da Lecco (circa 30 minuti) salendo la Valsassina, oppure dalla SS36 con uscita Bellano e poi verso Taceno. La stazione più vicina è Bellano, con treni diretti per Milano.</p></details>
+   <details><summary data-i18n="k99">Orari di arrivo e partenza, animali, regole?</summary><p data-i18n="k100">Check-in, check-out e regole di casa li concordiamo insieme alla prenotazione: scrivici le tue esigenze nel modulo.</p></details>
   </div>
  </section>
 </main>
 <footer>
- <div>
+ <div data-i18n="k106">
   <b>Villa Carino</b><br>
   Casargo (LC), Valsassina<br>
   E-mail: <a href="#" onclick="openContact('email','');return false;">Marcofazzini [at] me.com</a><br>
-  WhatsApp: <a href="#" onclick="openContact('whatsapp','Ciao, vorrei informazioni su Villa Carino');return false;">347 579 ••16</a><br>
+  WhatsApp: <a href="#" onclick="openContact('whatsapp',WAQ.info);return false;">347 579 ••16</a><br>
   Telefono: <a href="#" onclick="openContact('tel','');return false;">347 579 ••16</a><noscript><br>Per contattarci attiva JavaScript o scrivici su Instagram @fazzini84.</noscript>
  </div>
- <div class="foot-note">
+ <div class="foot-note" data-i18n="k107">
   I dati che ci invii servono solo a rispondere alla tua richiesta di prenotazione. <a href="privacy.html">Privacy e condizioni</a>.<br>
   Foto del territorio: Wikimedia Commons (licenze libere) e Alta Valsassina ITAV (altavalsassina.it). Le foto della casa arrivano presto.
  </div>
 </footer>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
