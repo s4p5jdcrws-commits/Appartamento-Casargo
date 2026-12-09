@@ -140,3 +140,6 @@ section{padding:40px 6%}
 
 /* Fascia foto: inquadra meglio la croce del Cimone */
 .band-bg{object-position:center 30%}
+
+/* Attivita non disponibili in inverno: nascoste nella stagione invernale */
+html[data-season="winter"] .summer-only{display:none}

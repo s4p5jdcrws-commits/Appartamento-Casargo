@@ -88,7 +88,37 @@ function setSeason(s){
   const cap=document.getElementById('heroCap'); if(cap) cap.textContent=d.cap;
   const t=document.getElementById('todoTitle'); if(t) t.textContent=d.todo;
   document.querySelectorAll('[data-season-list]').forEach(el=>{el.hidden=el.dataset.seasonList!==s});
+  const gal=GALLERIES[s];
+  document.querySelectorAll('.terr-gallery figure').forEach((fig,i)=>{
+    const g=gal[i]; if(!g) return;
+    const im=fig.querySelector('img'), cp=fig.querySelector('figcaption');
+    if(im){im.src=g[0]; im.alt=g[1]} if(cp) cp.textContent=g[2];
+  });
+  const band=document.getElementById('bandImg'); if(band){band.src=BANDS[s][0]; band.alt=BANDS[s][1]}
+  const ei=document.getElementById('expIntro'); if(ei) ei.textContent=EXP_INTRO[s];
 }
+const GALLERIES={
+  winter:[
+    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Piani_di_bobbio_piste.jpg/1280px-Piani_di_bobbio_piste.jpg','Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone','Piani di Bobbio: le piste da sci'],
+    ['https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/019-Gruppo_Grigna.jpg/1280px-019-Gruppo_Grigna.jpg','Il gruppo della Grigna innevato','Il gruppo della Grigna innevato'],
+    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ciaspolatore_e_Rifugio_Cazzaniga_Merlini%2C_Piani_di_Artavaggio_%28Lecco%2C_Lombardia%29_1649_m.s.l.m._innevati._2016-03-19.jpg/1280px-Ciaspolatore_e_Rifugio_Cazzaniga_Merlini%2C_Piani_di_Artavaggio_%28Lecco%2C_Lombardia%29_1649_m.s.l.m._innevati._2016-03-19.jpg','Ciaspolata nella neve ai Piani di Artavaggio, verso il Rifugio Cazzaniga Merlini','Ciaspolate ai Piani di Artavaggio'],
+    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg','Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']
+  ],
+  summer:[
+    ['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno, Casargo','Alpe di Paglio, sopra Casargo'],
+    ['https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/019-Gruppo_Grigna.jpg/1280px-019-Gruppo_Grigna.jpg','Il gruppo della Grigna','Il gruppo della Grigna'],
+    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Varenna_lungolago.jpg/1280px-Varenna_lungolago.jpg','La passeggiata fiorita sul lungolago di Varenna, Lago di Como','La passeggiata fiorita di Varenna'],
+    ['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg','Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']
+  ]
+};
+const BANDS={
+  winter:['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Piani_di_bobbio_piste.jpg/1280px-Piani_di_bobbio_piste.jpg','Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone'],
+  summer:['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno sopra Casargo']
+};
+const EXP_INTRO={
+  winter:'Quattro modi di vivere Casargo d\'inverno.',
+  summer:'Sei modi di vivere Casargo, in ogni stagione.'
+};
 function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
 document.addEventListener('DOMContentLoaded',()=>{
   setSeason(season);
