@@ -84,6 +84,7 @@ function setSeason(s){
   const d=SEASONS[s];
   const btn=document.getElementById('seasonToggle'); if(btn) btn.textContent=d.btn;
   const img=document.getElementById('heroImg'); if(img){img.src=d.img;img.alt=d.alt}
+  document.documentElement.style.setProperty('--hero-img',"url('"+d.img+"')");
   const cap=document.getElementById('heroCap'); if(cap) cap.textContent=d.cap;
   const t=document.getElementById('todoTitle'); if(t) t.textContent=d.todo;
   document.querySelectorAll('[data-season-list]').forEach(el=>{el.hidden=el.dataset.seasonList!==s});

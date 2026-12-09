@@ -82,3 +82,30 @@ html[data-season="winter"]{--pine:#16324f;--moss:#4d7ca8;--sand:#e9f1f8;--cream:
 .hero-photo figcaption{margin-top:8px;font-size:14px;color:#dfe9d8;text-align:center}
 .terr-gallery figure{margin:0}
 .terr-gallery figcaption{margin-top:6px;font-size:14px;color:var(--muted);text-align:center}
+
+/* Home compatta: menu grande e foto montana a tutto schermo */
+header{padding:18px 6%;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.brand b{font-size:30px}
+.brand small{font-size:12px}
+nav{gap:10px 30px;font-size:19px}
+.season-btn{font-size:16px;padding:10px 20px}
+.hero{display:block;position:relative;min-height:82vh;padding:0;background-image:linear-gradient(180deg,rgba(10,25,40,.18),rgba(10,25,40,.55)),var(--hero-img);background-size:cover;background-position:center;color:#fff}
+html[data-season="winter"]{--hero-img:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg')}
+html[data-season="summer"]{--hero-img:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Varenna_2016-06-25_5557.jpg/1280px-Varenna_2016-06-25_5557.jpg')}
+.hero-panel{max-width:640px;margin:0 6%;padding:110px 0 40px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero-panel h1{font-size:clamp(44px,7vw,76px)}
+.hero-panel p{font-size:20px;max-width:540px}
+.hero-cap{position:absolute;right:6%;bottom:96px;margin:0;font-size:14px;color:#eef4ea;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero .stats{position:absolute;left:0;right:0;bottom:0;background:rgba(10,25,40,.55);backdrop-filter:blur(4px);padding:14px 6%;max-width:none}
+.hero .stats b{color:#fff}
+.hero .stats span{color:#dfe9d8}
+section{padding:40px 6%}
+.head{margin-bottom:24px}
+.photo-band{min-height:300px;display:grid;place-items:center;background-image:linear-gradient(rgba(20,35,25,.35),rgba(20,35,25,.35)),url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg');background-size:cover;background-position:center}
+.photo-band p{font:600 clamp(26px,4vw,40px) var(--script);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5);margin:0;padding:20px;text-align:center}
+@media (max-width:760px){
+ nav{font-size:17px;gap:8px 18px}
+ .hero{min-height:74vh}
+ .hero-panel{padding:70px 0 30px}
+ .hero-cap{bottom:120px}
+}
