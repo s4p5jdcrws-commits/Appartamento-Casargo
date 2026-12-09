@@ -116,8 +116,8 @@ const BANDS={
   summer:['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno sopra Casargo']
 };
 const EXP_INTRO={
-  winter:'Quattro modi di vivere Casargo d\'inverno.',
-  summer:'Sei modi di vivere Casargo, in ogni stagione.'
+  winter:'Cinque modi di vivere Casargo d\'inverno.',
+  summer:'Sette modi di vivere Casargo, in ogni stagione.'
 };
 function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
 document.addEventListener('DOMContentLoaded',()=>{
