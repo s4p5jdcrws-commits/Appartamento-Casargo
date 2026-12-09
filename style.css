@@ -53,3 +53,17 @@ footer a{color:#ffe9a8}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:34px 6% 6px;text-align:center}
 .stats b{display:block;font:600 30px var(--script);color:var(--pine)}
 .stats span{color:var(--muted);font-size:15px}
+
+.todo{max-width:760px;margin:0 auto;padding-left:26px;color:var(--muted)}
+.todo li{margin:10px 0}
+.todo b{color:var(--ink)}
+.times{max-width:760px;margin:0 auto;list-style:none;padding:0}
+.times li{display:flex;justify-content:space-between;gap:16px;padding:10px 4px;border-bottom:1px solid #e3ddc8}
+.times b{color:var(--pine);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:760px;margin:0 auto 16px;color:var(--muted)}
+.chips a{background:#fff;border:1px solid var(--moss);color:var(--pine);border-radius:40px;padding:7px 16px;text-decoration:none;font:600 15px var(--sans)}
+.chips a:hover{background:var(--sand)}
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:#fff;border:1px solid #e3ddc8;border-radius:12px;padding:16px 20px;margin:10px 0}
+.faq summary{font:600 17px var(--sans);color:var(--pine);cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 0}
