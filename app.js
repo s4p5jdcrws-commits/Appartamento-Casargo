@@ -75,7 +75,7 @@ function sendBookingEmail(){
 // ===== Stagioni e meteo =====
 const SEASONS={
   winter:{btn:'❄️ Inverno',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg',alt:'Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo',cap:'Dal Monte Legnone: la neve e il Lago di Como',todo:'Da fare in inverno'},
-  summer:{btn:'☀️ Estate',img:'hero-casargo.jpg',alt:'Casargo dall\'alto tra le montagne della Valsassina',cap:'Casargo dall\'alto, tra le montagne della Valsassina',todo:'Da fare in estate'}
+  summer:{btn:'☀️ Estate',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg/1920px-Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg',alt:'Dall\'Alpe Giumello, sopra Casargo: il Lago di Como ai tuoi piedi',cap:'Dall\'Alpe Giumello: il Lago di Como ai tuoi piedi',todo:'Da fare in estate'}
 };
 let season=(new Date().getMonth()>=10||new Date().getMonth()<=2)?'winter':'summer';
 function setSeason(s){
