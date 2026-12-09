@@ -4,10 +4,10 @@ body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 var(--sans
 a{color:var(--pine)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:var(--script);font-weight:600;line-height:1.15;margin:0}
-header{position:sticky;top:0;z-index:4;background:var(--pine);color:var(--sand);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 6%;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+header{position:sticky;top:0;z-index:4;background:var(--pine);color:var(--sand);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 6%;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .brand b{font:600 24px var(--script);display:block;line-height:1.1}
 .brand small{font:600 11px var(--sans);letter-spacing:.22em;color:#cfe0cf}
-nav{display:flex;gap:22px;font:600 15px var(--sans)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:600 15px var(--sans)}
 nav a{text-decoration:none;color:var(--sand)}
 nav a:hover{color:#fff;text-decoration:underline}
 .hero{background:linear-gradient(160deg,#33523f,var(--pine) 60%,#243d2e);color:var(--sand);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:34px;padding:64px 6%}
@@ -40,8 +40,16 @@ section.alt{background:var(--sand)}
 footer{background:var(--pine);color:var(--sand);padding:38px 6%;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
 footer a{color:#ffe9a8}
 .foot-note{max-width:420px;color:#d8e2d2}
+@media (max-width:900px){
+ nav{gap:6px 14px;font-size:14px}
+}
 @media (max-width:760px){
+ header{justify-content:center;text-align:center}
  .hero{grid-template-columns:1fr;padding:44px 6%}
  nav{gap:14px;font-size:14px}
  .booking{grid-template-columns:1fr}
 }
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:34px 6% 6px;text-align:center}
+.stats b{display:block;font:600 30px var(--script);color:var(--pine)}
+.stats span{color:var(--muted);font-size:15px}

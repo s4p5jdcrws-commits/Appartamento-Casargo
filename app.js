@@ -53,8 +53,14 @@ function bookingText(b){
 function sendBookingWhatsApp(){
   const b = bookingLines();
   if(!validateBooking(b)) return;
-  window.open('https://wa.me/39' + WA + '?text=' + encodeURIComponent(bookingText(b)), '_blank');
-  document.getElementById('bkResult').textContent = 'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.';
+  const url = 'https://wa.me/39' + WA + '?text=' + encodeURIComponent(bookingText(b));
+  const w = window.open(url, '_blank');
+  const box = document.getElementById('bkResult');
+  if(w){
+    box.textContent = 'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.';
+  } else {
+    box.innerHTML = 'Tocca qui per inviare la richiesta su WhatsApp: <a href="' + url + '" target="_blank" rel="noopener">Apri WhatsApp</a>';
+  }
 }
 
 function sendBookingEmail(){
