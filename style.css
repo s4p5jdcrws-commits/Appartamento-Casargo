@@ -124,3 +124,8 @@ section{padding:40px 6%}
  .hero-panel{padding:56px 0 24px}
  .hero .stats{grid-template-columns:1fr 1fr}
 }
+
+/* Hero: livelli espliciti per la foto di sfondo */
+.hero{isolation:isolate}
+.hero-bg{z-index:0}
+.hero::after{z-index:1}
