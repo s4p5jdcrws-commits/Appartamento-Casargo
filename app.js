@@ -74,7 +74,7 @@ function sendBookingEmail(){
 
 // ===== Stagioni e meteo =====
 const SEASONS={
-  winter:{btn:'❄️ Inverno',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg/1280px-Rifugio_Brioschi_in_vetta_alla_Grigna_1.jpg',alt:'La Grigna innevata con il Rifugio Brioschi',cap:"La Grigna d'inverno, sopra la Valsassina",todo:'Da fare in inverno'},
+  winter:{btn:'❄️ Inverno',img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg',alt:'Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo',cap:'Dal Monte Legnone: la neve e il Lago di Como',todo:'Da fare in inverno'},
   summer:{btn:'☀️ Estate',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Varenna_2016-06-25_5557.jpg/1280px-Varenna_2016-06-25_5557.jpg',alt:'Varenna e il Lago di Como in estate',cap:'Varenna e il Lago di Como, a 20 minuti',todo:'Da fare in estate'}
 };
 let season=(new Date().getMonth()>=10||new Date().getMonth()<=2)?'winter':'summer';
