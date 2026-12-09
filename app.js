@@ -138,9 +138,9 @@ document.addEventListener('DOMContentLoaded',()=>{
 let LANG='it';
 const LOCALES={it:'it-IT',en:'en-GB',es:'es-ES'};
 const MSG={
- it:{fill:'Compila nome, telefono, date e numero di ospiti.',dates:'La data di partenza deve essere dopo quella di arrivo.',subject:'Richiesta di prenotazione — Villa Carino',name:'Nome',phone:'Telefono',arrival:'Arrivo',departure:'Partenza',guests:'Ospiti',notes:'Note',none:'nessuna',waOpened:'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.',waTap:'Tocca qui per inviare la richiesta su WhatsApp:',waOpen:'Apri WhatsApp',mailOpened:'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.',seasonAria:'Cambia stagione',weatherNow:'Ora a Casargo: '},
- en:{fill:'Please fill in your name, phone, dates and number of guests.',dates:'The departure date must be after the arrival date.',subject:'Booking request — Villa Carino',name:'Name',phone:'Phone',arrival:'Arrival',departure:'Departure',guests:'Guests',notes:'Notes',none:'none',waOpened:'WhatsApp has opened with your request ready: press Send to complete it.',waTap:'Tap here to send your request on WhatsApp:',waOpen:'Open WhatsApp',mailOpened:'Your mail app has opened with the request ready: press Send to complete it.',seasonAria:'Change season',weatherNow:'Now in Casargo: '},
- es:{fill:'Completa nombre, teléfono, fechas y número de huéspedes.',dates:'La fecha de salida debe ser posterior a la de llegada.',subject:'Solicitud de reserva — Villa Carino',name:'Nombre',phone:'Teléfono',arrival:'Llegada',departure:'Salida',guests:'Huéspedes',notes:'Notas',none:'ninguna',waOpened:'Se ha abierto el chat de WhatsApp con la solicitud ya escrita: pulsa Enviar para completarla.',waTap:'Toca aquí para enviar la solicitud por WhatsApp:',waOpen:'Abrir WhatsApp',mailOpened:'Se ha abierto tu aplicación de correo con la solicitud lista: pulsa Enviar para completarla.',seasonAria:'Cambiar de estación',weatherNow:'Ahora en Casargo: '}
+ it:{fill:'Compila nome, telefono, date e numero di ospiti.',dates:'La data di partenza deve essere dopo quella di arrivo.',subject:'Richiesta di prenotazione — Villa Carino',name:'Nome',phone:'Telefono',arrival:'Arrivo',departure:'Partenza',guests:'Ospiti',notes:'Note',none:'nessuna',waOpened:'Si è aperta la chat WhatsApp con la richiesta già scritta: premi Invia per completarla.',waTap:'Tocca qui per inviare la richiesta su WhatsApp:',waOpen:'Apri WhatsApp',mailOpened:'Si è aperta la tua app di posta con la richiesta pronta: premi Invia per completarla.',seasonAria:'Cambia stagione',statsAria:'Casargo in numeri',weatherNow:'Ora a Casargo: '},
+ en:{fill:'Please fill in your name, phone, dates and number of guests.',dates:'The departure date must be after the arrival date.',subject:'Booking request — Villa Carino',name:'Name',phone:'Phone',arrival:'Arrival',departure:'Departure',guests:'Guests',notes:'Notes',none:'none',waOpened:'WhatsApp has opened with your request ready: press Send to complete it.',waTap:'Tap here to send your request on WhatsApp:',waOpen:'Open WhatsApp',mailOpened:'Your mail app has opened with the request ready: press Send to complete it.',seasonAria:'Change season',statsAria:'Casargo in numbers',weatherNow:'Now in Casargo: '},
+ es:{fill:'Completa nombre, teléfono, fechas y número de huéspedes.',dates:'La fecha de salida debe ser posterior a la de llegada.',subject:'Solicitud de reserva — Villa Carino',name:'Nombre',phone:'Teléfono',arrival:'Llegada',departure:'Salida',guests:'Huéspedes',notes:'Notas',none:'ninguna',waOpened:'Se ha abierto el chat de WhatsApp con la solicitud ya escrita: pulsa Enviar para completarla.',waTap:'Toca aquí para enviar la solicitud por WhatsApp:',waOpen:'Abrir WhatsApp',mailOpened:'Se ha abierto tu aplicación de correo con la solicitud lista: pulsa Enviar para completarla.',seasonAria:'Cambiar de estación',statsAria:'Casargo en números',weatherNow:'Ahora en Casargo: '}
 };
 const WAQ_TXT={
  it:{info:'Ciao, vorrei informazioni su Villa Carino',prices:'Ciao, vorrei sapere disponibilità e prezzi per Villa Carino',included:'Ciao, cosa è incluso nel soggiorno?',arrive:'Ciao, come si arriva a Villa Carino?'},
@@ -203,6 +203,7 @@ function setLang(l){
   const m=META_TXT[page][l];
   document.title=m[0];
   const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',m[1]);
+  const st=document.querySelector('.stats'); if(st) st.setAttribute('aria-label', MSG[l].statsAria);
   setSeason(season);
   renderWeather();
 }
@@ -283,6 +284,8 @@ k107:'The details you send us are used only to reply to your booking request. <a
 k108:'Photo coming soon',
 k109:'Name',k110:'Phone',k111:'Arrival',k112:'Departure',k113:'Guests',k114:'Notes',
 k115:'Special needs, pets, arrival times…',
+k116:'🍽️ Refuges and good food',
+k117:'In winter, Giumello is the place for a delicious break with a lake view: <b>Rifugio Shambalà</b>, <b>Ristoro Genio</b> and <b>Capanna Vittoria</b> serve hot dishes from the Valsassina tradition. After snowshoeing between Paglio and Betulle or a day of skiing at Bobbio, recharge here in peace, among the snow and the view over Lake Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Rifugio Shambalà</a>',
 p1:'VALSASSINA · LAKE COMO',p2:'Back to the home page',p3:'Privacy and terms',p4:'Who we are',
 p5:'Villa Carino, Casargo (LC), Valsassina. For any question about your data, write to us at <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> or on WhatsApp at <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
 p6:'What data we collect',
@@ -363,6 +366,8 @@ k107:'Los datos que nos envías sirven solo para responder a tu solicitud de res
 k108:'Foto próximamente',
 k109:'Nombre',k110:'Teléfono',k111:'Llegada',k112:'Salida',k113:'Huéspedes',k114:'Notas',
 k115:'Necesidades especiales, mascotas, horarios…',
+k116:'🍽️ Refugios y buena comida',
+k117:'En invierno, Giumello es el lugar ideal para una pausa deliciosa con vistas al lago: el <b>Refugio Shambalà</b>, el <b>Ristoro Genio</b> y la <b>Capanna Vittoria</b> sirven platos calientes de la tradición de Valsassina. Tras una ruta con raquetas entre Paglio y Betulle o un día de esquí en Bobbio, aquí se recupera energía con calma, entre la nieve y el panorama del Lago de Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Refugio Shambalà</a>',
 p1:'VALSASSINA · LAGO DE COMO',p2:'Volver a la página principal',p3:'Privacidad y condiciones',p4:'Quiénes somos',
 p5:'Villa Carino, Casargo (LC), Valsassina. Para cualquier pregunta sobre tus datos, escríbenos a <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> o por WhatsApp al <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
 p6:'Qué datos recogemos',
