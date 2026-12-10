@@ -133,7 +133,7 @@ section{padding:40px 6%}
 .hero::after{z-index:1}
 
 /* Numeri hero in striscia orizzontale */
-.hero .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.hero .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
 @media (max-width:760px){.hero .stats{grid-template-columns:1fr 1fr}}
 
 /* Contrasto testo hero sulle foto chiare */
@@ -162,3 +162,5 @@ html[data-season="summer"] .winter-only{display:none}
 .lang-btn:hover{border-color:#fff}
 .lang-btn.active{border-color:#e8c766;box-shadow:0 0 0 2px rgba(232,199,102,.55)}
 header{padding-top:42px}
+
+@media (max-width:760px){.hero .stats>div:last-child{grid-column:1/-1}}
