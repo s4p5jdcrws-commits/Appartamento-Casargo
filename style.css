@@ -148,3 +148,6 @@ html[data-season="summer"] .winter-only{display:none}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo{border-radius:50%;flex:0 0 auto;background:#f6f1e7}
 .brand-text{display:flex;flex-direction:column}
+
+.hike-list{max-width:820px;margin:18px auto 0;padding-left:22px;display:grid;gap:14px;font-size:17px;line-height:1.55}
+.hike-list li::marker{color:var(--accent);font-weight:700}
