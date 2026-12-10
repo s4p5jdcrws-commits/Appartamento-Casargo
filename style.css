@@ -155,3 +155,10 @@ html[data-season="summer"] .winter-only{display:none}
 .hike-list li::marker{color:var(--accent);font-weight:700}
 
 .gal-video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#0f2237}
+
+.lang-btns{position:absolute;top:8px;right:10px;display:flex;gap:6px;z-index:5}
+.lang-btn{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.4);overflow:hidden;cursor:pointer;background:none;line-height:0}
+.lang-btn svg{width:100%;height:100%;display:block}
+.lang-btn:hover{border-color:#fff}
+.lang-btn.active{border-color:#e8c766;box-shadow:0 0 0 2px rgba(232,199,102,.55)}
+header{padding-top:42px}
