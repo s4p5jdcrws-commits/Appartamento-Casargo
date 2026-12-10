@@ -117,8 +117,8 @@ const BANDS={
   summer:['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno sopra Casargo']
 };
 const EXP_INTRO={
-  winter:'Quattro modi di vivere Casargo d\'inverno.',
-  summer:'Sei modi di vivere Casargo, in ogni stagione.'
+  winter:'Cinque modi di vivere Casargo d\'inverno.',
+  summer:'Sette modi di vivere Casargo, in ogni stagione.'
 };
 function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
 document.addEventListener('DOMContentLoaded',()=>{
@@ -164,9 +164,9 @@ const BAND_TXT={
  es:{winter:'El estanque helado entre las nieves de Alta Valsassina',summer:'Alpe di Paglio y Monte Cimone di Margno sobre Casargo'}
 };
 const EXP_INTRO_TXT={
- it:{winter:'Quattro modi di vivere Casargo d\'inverno.',summer:'Sei modi di vivere Casargo, in ogni stagione.'},
- en:{winter:'Four ways to enjoy Casargo in winter.',summer:'Six ways to enjoy Casargo, in every season.'},
- es:{winter:'Cuatro formas de vivir Casargo en invierno.',summer:'Seis formas de vivir Casargo, en cada estación.'}
+ it:{winter:'Cinque modi di vivere Casargo d\'inverno.',summer:'Sette modi di vivere Casargo, in ogni stagione.'},
+ en:{winter:'Five ways to enjoy Casargo in winter.',summer:'Seven ways to enjoy Casargo, in every season.'},
+ es:{winter:'Cinco formas de vivir Casargo en invierno.',summer:'Siete formas de vivir Casargo, en cada estación.'}
 };
 const WEATHER_TXT={
  it:{0:'sereno',1:'poco nuvoloso',2:'parzialmente nuvoloso',3:'nuvoloso',45:'nebbia',48:'nebbia',51:'pioviggine',53:'pioviggine',55:'pioviggine',61:'pioggia leggera',63:'pioggia',65:'pioggia forte',71:'neve leggera',73:'neve',75:'neve forte',80:'rovesci',81:'rovesci',82:'rovesci forti',95:'temporale'},
@@ -259,7 +259,7 @@ k68:'<b>Snowshoeing between Paglio and Betulle</b> — larch woods and views ove
 k69:'<b>Enjoying the lake in low season</b> — Bellano and Varenna without the crowds and the Orrido di Bellano lit up for Christmas; in the evening, the cured meats and cheeses from our cellar.',
 k70:'<b>Morning on the lake</b> — Bellano with its Orrido gorge, Varenna and the ferry to Bellagio and Menaggio.',
 k71:'<b>Afternoon at altitude</b> — trails and refuges between the Grigne and the Piani dei Resinelli.',
-k72:'<b>Alpe Giumello</b> — a terrace over Lake Como, paragliding for the brave, <b>tubing</b> on inflatable rings and the <b>Giant Bench</b> of Alpe Chiaro: an easy walk for a photo with views of Lake Como, the Grigna and Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">The giant bench</a>.',
+k72:'<b>Alpe Giumello</b> — a terrace over Lake Como, 15 minutes away: <b>tubing</b> on inflatable rings, the <b>Giant Bench</b> of Alpe Chiaro for a photo with views of Lake Como, the Grigna and Monte Rosa, a playground for children, panoramic trails and paragliding for the brave. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">The giant bench</a>.',
 k73:'<b>Alpe di Paglio and Pian delle Betulle</b> — meadows, woods and refuge cuisine.',
 k74:'<b>Villages and flavours</b> — Premana, alpine cheeses and quiet evenings in the village.',
 k75:'Use the ❄️/☀️ button at the top to see the other season.',
@@ -285,6 +285,12 @@ k108:'Photo coming soon',
 k109:'Name',k110:'Phone',k111:'Arrival',k112:'Departure',k113:'Guests',k114:'Notes',
 k115:'Special needs, pets, arrival times…',
 k116:'🍽️ Refuges and good food',
+
+k118:'🏔️ Alpe Giumello: refuges and good food',
+k119:'Fifteen minutes from the house, by car up to over 1,500 metres: in winter, Giumello is the place for a delicious break with a lake view. <b>Rifugio Shambalà</b>, <b>Ristoro Genio</b> and <b>Capanna Vittoria</b> serve hot dishes from the Valsassina tradition: after snowshoeing between Paglio and Betulle or a day of skiing at Bobbio, recharge here in peace, among the snow and the view over Lake Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Rifugio Shambalà</a>',
+k120:'🏔️ Alpe Giumello',
+k121:'Our terrace over Lake Como, 15 minutes from the house: you can drive right up to over 1,500 metres, with parking at the top. <b>Tubing</b> on inflatable rings (1 run €2, 3 runs €5, 7 runs €10, 10 runs €15), the <b>Giant Bench</b> of Alpe Chiaro for a photo with views of the lake, the Grigna and Monte Rosa, a wooden <b>playground</b> for little ones, panoramic trails (Monte Muggio Loop, 7.8 km), the <b>refuges</b> Shambalà, Genio and Capanna Vittoria and, for the brave, <b>paragliding</b> flights above Lake Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">Tubing</a> · <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">The giant bench</a>',
+k122:'<b>Lunch at the Giumello refuges</b> — 15 minutes away, by car to the top: hot traditional dishes and a lake view at Rifugio Shambalà, Ristoro Genio and Capanna Vittoria.',
 k117:'In winter, Giumello is the place for a delicious break with a lake view: <b>Rifugio Shambalà</b>, <b>Ristoro Genio</b> and <b>Capanna Vittoria</b> serve hot dishes from the Valsassina tradition. After snowshoeing between Paglio and Betulle or a day of skiing at Bobbio, recharge here in peace, among the snow and the view over Lake Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Rifugio Shambalà</a>',
 p1:'VALSASSINA · LAKE COMO',p2:'Back to the home page',p3:'Privacy and terms',p4:'Who we are',
 p5:'Villa Carino, Casargo (LC), Valsassina. For any question about your data, write to us at <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> or on WhatsApp at <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
@@ -341,7 +347,7 @@ k68:'<b>Raquetas entre Paglio y Betulle</b> — bosques de alerces y vistas al l
 k69:'<b>Disfrutar el lago en temporada baja</b> — Bellano y Varenna sin multitudes y el Orrido di Bellano iluminado por Navidad; por la noche, los embutidos y quesos de nuestra bodega.',
 k70:'<b>Mañana en el lago</b> — Bellano con su Orrido, Varenna y el ferri a Bellagio y Menaggio.',
 k71:'<b>Tarde en altura</b> — senderos y refugios entre las Grigne y los Piani dei Resinelli.',
-k72:'<b>Alpe Giumello</b> — terraza sobre el Lago de Como, parapente para los valientes, el <b>tubing</b> en flotadores y el <b>Banco Gigante</b> del Alpe Chiaro: un paseo fácil para la foto con vistas al Lago de Como, la Grigna y el Monte Rosa. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">El banco gigante</a>.',
+k72:'<b>Alpe Giumello</b> — terraza sobre el Lago de Como, a 15 minutos: el <b>tubing</b> en flotadores, el <b>Banco Gigante</b> del Alpe Chiaro para la foto con vistas al Lago de Como, la Grigna y el Monte Rosa, el parque infantil, los senderos panorámicos y el parapente para los valientes. <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">El banco gigante</a>.',
 k73:'<b>Alpe di Paglio y Pian delle Betulle</b> — prados, bosques y cocina de refugio.',
 k74:'<b>Pueblos y sabores</b> — Premana, quesos de pasto y tardes tranquilas en el pueblo.',
 k75:'Usa el botón ❄️/☀️ de arriba para ver la otra estación.',
@@ -367,6 +373,12 @@ k108:'Foto próximamente',
 k109:'Nombre',k110:'Teléfono',k111:'Llegada',k112:'Salida',k113:'Huéspedes',k114:'Notas',
 k115:'Necesidades especiales, mascotas, horarios…',
 k116:'🍽️ Refugios y buena comida',
+
+k118:'🏔️ Alpe Giumello: refugios y buena comida',
+k119:'A 15 minutos de casa, en coche hasta más de 1.500 metros: en invierno, Giumello es el lugar ideal para una pausa deliciosa con vistas al lago. El <b>Refugio Shambalà</b>, el <b>Ristoro Genio</b> y la <b>Capanna Vittoria</b> sirven platos calientes de la tradición de Valsassina: tras una ruta con raquetas entre Paglio y Betulle o un día de esquí en Bobbio, aquí se recupera energía con calma, entre la nieve y el panorama del Lago de Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Refugio Shambalà</a>',
+k120:'🏔️ Alpe Giumello',
+k121:'Nuestra terraza sobre el Lago de Como, a 15 minutos de casa: se llega en coche hasta más de 1.500 metros, con aparcamiento en la cima. <b>Tubing</b> en flotadores (1 descenso 2 €, 3 descensos 5 €, 7 descensos 10 €, 10 descensos 15 €), el <b>Banco Gigante</b> del Alpe Chiaro para la foto con vistas al lago, la Grigna y el Monte Rosa, un <b>parque infantil</b> de madera para los más pequeños, senderos panorámicos (Anillo del Monte Muggio, 7,8 km), los <b>refugios</b> Shambalà, Genio y Capanna Vittoria y, para los valientes, vuelos en <b>parapente</b> sobre el Lago de Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.alpegiumello.it/tubing/" target="_blank" rel="noopener">El tubing</a> · <a href="https://www.alpegiumello.it/la-panchina-gigante/" target="_blank" rel="noopener">El banco gigante</a>',
+k122:'<b>Almuerzo en los refugios de Giumello</b> — a 15 minutos, en coche hasta la cima: platos calientes de la tradición y vistas al lago desde el Refugio Shambalà, el Ristoro Genio y la Capanna Vittoria.',
 k117:'En invierno, Giumello es el lugar ideal para una pausa deliciosa con vistas al lago: el <b>Refugio Shambalà</b>, el <b>Ristoro Genio</b> y la <b>Capanna Vittoria</b> sirven platos calientes de la tradición de Valsassina. Tras una ruta con raquetas entre Paglio y Betulle o un día de esquí en Bobbio, aquí se recupera energía con calma, entre la nieve y el panorama del Lago de Como. <a href="https://www.alpegiumello.it/" target="_blank" rel="noopener">Alpe Giumello</a> · <a href="https://www.rifugioshambala.it/alpe-giumello/" target="_blank" rel="noopener">Refugio Shambalà</a>',
 p1:'VALSASSINA · LAGO DE COMO',p2:'Volver a la página principal',p3:'Privacidad y condiciones',p4:'Quiénes somos',
 p5:'Villa Carino, Casargo (LC), Valsassina. Para cualquier pregunta sobre tus datos, escríbenos a <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a> o por WhatsApp al <a href="#" onclick="openContact(\'whatsapp\',\'\');return false;">347 579 ••16</a>.',
