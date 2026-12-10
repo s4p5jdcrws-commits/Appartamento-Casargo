@@ -117,7 +117,7 @@ const BANDS={
   summer:['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Varenna_al_Tramonto.jpg/1920px-Varenna_al_Tramonto.jpg','Varenna al tramonto sul Lago di Como, con le Alpi innevate sullo sfondo']
 };
 const EXP_INTRO={
-  winter:'Cinque modi di vivere Casargo d\'inverno.',
+  winter:'Sei modi di vivere Casargo d\'inverno.',
   summer:'Undici modi di vivere Casargo, in ogni stagione.'
 };
 function toggleSeason(){setSeason(season==='winter'?'summer':'winter')}
@@ -169,7 +169,7 @@ const BAND_TXT={
  de:{winter:'Der gefrorene Teich im Schnee der Alta Valsassina',summer:'Varenna bei Sonnenuntergang am Comer See, mit den verschneiten Alpen im Hintergrund'}
 };
 const EXP_INTRO_TXT={
- it:{winter:'Cinque modi di vivere Casargo d\'inverno.',summer:'Undici modi di vivere Casargo, in ogni stagione.'},
+ it:{winter:'Sei modi di vivere Casargo d\'inverno.',summer:'Undici modi di vivere Casargo, in ogni stagione.'},
  en:{winter:'Five ways to enjoy Casargo in winter.',summer:'Ten ways to enjoy Casargo, in every season.'},
  es:{winter:'Seis formas de vivir Casargo en invierno.',summer:'Once formas de vivir Casargo, en cada estación.'},
  de:{winter:'Sechs Arten, Casargo im Winter zu erleben.',summer:'Zehn Arten, Casargo zu erleben, zu jeder Jahreszeit.'}
