@@ -101,8 +101,8 @@ function setSeason(s){
 const GALLERIES={
   winter:[
     ['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Piani_di_bobbio_piste.jpg/1280px-Piani_di_bobbio_piste.jpg','Le piste da sci dei Piani di Bobbio sotto il Monte Zuccone','Piani di Bobbio: le piste da sci'],
-    ['https://altavalsassina.it/wp-content/uploads/2023/03/slide3_inverno_altavalsassina.jpg','La chiesetta del Pian delle Betulle tra la neve, con le cime innevate','Pian delle Betulle d\'inverno'],
-    ['https://altavalsassina.it/wp-content/uploads/2023/03/slide2_inverno_altavalsassina.jpg','Sciare in Alta Valsassina: in seggiovia tra i boschi innevati','Sugli impianti dell\'Alta Valsassina'],
+    ['itav-inverno-3.jpg','La chiesetta del Pian delle Betulle tra la neve, con le cime innevate','Pian delle Betulle d\'inverno'],
+    ['itav-inverno-2.jpg','Sciare in Alta Valsassina: in seggiovia tra i boschi innevati','Sugli impianti dell\'Alta Valsassina'],
     ['hero-inverno.jpg','Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo','Monte Legnone e Lago di Como']
   ],
   summer:[
@@ -113,7 +113,7 @@ const GALLERIES={
   ]
 };
 const BANDS={
-  winter:['https://altavalsassina.it/wp-content/uploads/2023/03/slide1_inverno_altavalsassina.jpg','Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina'],
+  winter:['itav-inverno-1.jpg','Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina'],
   summer:['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Varenna_al_Tramonto.jpg/1920px-Varenna_al_Tramonto.jpg','Varenna al tramonto sul Lago di Como, con le Alpi innevate sullo sfondo']
 };
 const EXP_INTRO={
