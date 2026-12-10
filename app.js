@@ -430,3 +430,8 @@ p13:'Puedes pedirnos en cualquier momento ver, corregir o cancelar tus datos. Es
 p14:'<b>Villa Carino</b><br>Casargo (LC), Valsassina<br>Correo: <a href="#" onclick="openContact(\'email\',\'\');return false;">Marcofazzini [at] me.com</a><br>WhatsApp: <a href="#" onclick="openContact(\'whatsapp\',WAQ.info);return false;">347 579 ••16</a><br>Teléfono: <a href="#" onclick="openContact(\'tel\',\'\');return false;">347 579 ••16</a><noscript><br>Para contactarnos activa JavaScript o escríbenos en Instagram @fazzini84.</noscript>',
 p15:'Los datos que nos envías sirven solo para responder a tu solicitud de reserva.'
 }};
+
+// Video galleria: si mette in pausa quando esce dallo schermo
+document.querySelectorAll('video.gal-video').forEach(v=>{
+  new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting && !v.paused) v.pause();});},{threshold:0.3}).observe(v);
+});
