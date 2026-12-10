@@ -18,9 +18,10 @@
 <meta name="apple-mobile-web-app-title" content="Villa Carino">
 <meta name="theme-color" content="#16324f">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg">
 <link rel="preload" as="image" href="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg/1920px-Casargo_Alpe_Giumello_-_Lago_di_Como_dal_Monte_Croce_di_Muggio.jpg">
 <link rel="preload" as="image" href="https://altavalsassina.it/wp-content/uploads/2023/03/slide1_inverno_altavalsassina.jpg">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 </head>
 <body>
 <header>
@@ -38,7 +39,7 @@
 <main>
  <!-- Appena Marco invia le foto, lo sfondo principale diventa la foto di Villa Carino -->
  <div class="hero">
-  <img class="hero-bg" id="heroImg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg" alt="Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo">
+  <img class="hero-bg" id="heroImg" fetchpriority="high" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monte_Legnone_%2891101941%29.jpeg/1280px-Monte_Legnone_%2891101941%29.jpeg" alt="Cresta innevata del Monte Legnone con il Lago di Como sullo sfondo">
   <div class="hero-panel">
    <p class="kicker" data-i18n="k8">Casargo · Alta Valsassina · Lago di Como</p>
    <h1 data-i18n="k9">Villa Carino, il tuo rifugio in Valsassina.</h1>
@@ -179,6 +180,6 @@
   Foto del territorio: Wikimedia Commons (licenze libere) e Alta Valsassina ITAV (altavalsassina.it). Le foto della casa arrivano presto.
  </div>
 </footer>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
