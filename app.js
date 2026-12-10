@@ -114,7 +114,7 @@ const GALLERIES={
 };
 const BANDS={
   winter:['https://altavalsassina.it/wp-content/uploads/2023/03/slide1_inverno_altavalsassina.jpg','Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina'],
-  summer:['https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg/1280px-Casargo_Alpe_Paglio_-_Monte_Cimone_di_Margno.jpg','Alpe di Paglio e Monte Cimone di Margno sopra Casargo']
+  summer:['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Varenna_al_Tramonto.jpg/1920px-Varenna_al_Tramonto.jpg','Varenna al tramonto sul Lago di Como, con le Alpi innevate sullo sfondo']
 };
 const EXP_INTRO={
   winter:'Cinque modi di vivere Casargo d\'inverno.',
@@ -159,9 +159,9 @@ const GALLERY_TXT={
  es:{winter:[['Las pistas de esquí de Piani di Bobbio bajo el Monte Zuccone','Piani di Bobbio: las pistas de esquí'],['La pequeña iglesia del Pian delle Betulle entre la nieve, con las cumbres nevadas','Pian delle Betulle en invierno'],['Esquí en Alta Valsassina: en telesilla entre bosques nevados','En los remontes de Alta Valsassina'],['Cresta nevada del Monte Legnone con el Lago de Como al fondo','Monte Legnone y Lago de Como']],summer:[['Alpe di Paglio y Monte Cimone di Margno, Casargo','Alpe di Paglio, sobre Casargo'],['El grupo de la Grigna','El grupo de la Grigna'],['El paseo florido del paseo lacustre de Varenna, Lago de Como','El paseo florido de Varenna'],['Cresta nevada del Monte Legnone con el Lago de Como al fondo','Monte Legnone y Lago de Como']]}
 };
 const BAND_TXT={
- it:{winter:'Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina',summer:'Alpe di Paglio e Monte Cimone di Margno sopra Casargo'},
- en:{winter:'The frozen pond in the snows of Alta Valsassina',summer:'Alpe di Paglio and Monte Cimone di Margno above Casargo'},
- es:{winter:'El estanque helado entre las nieves de Alta Valsassina',summer:'Alpe di Paglio y Monte Cimone di Margno sobre Casargo'}
+ it:{winter:'Il laghetto ghiacciato tra le nevi dell\'Alta Valsassina',summer:'Varenna al tramonto sul Lago di Como, con le Alpi innevate sullo sfondo'},
+ en:{winter:'The frozen pond in the snows of Alta Valsassina',summer:'Varenna at sunset on Lake Como, with the snowy Alps in the background'},
+ es:{winter:'El estanque helado entre las nieves de Alta Valsassina',summer:'Varenna al atardecer en el Lago de Como, con los Alpes nevados al fondo'}
 };
 const EXP_INTRO_TXT={
  it:{winter:'Cinque modi di vivere Casargo d\'inverno.',summer:'Sette modi di vivere Casargo, in ogni stagione.'},
